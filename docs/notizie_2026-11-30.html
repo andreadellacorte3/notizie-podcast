@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notizie 30 November 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0f0f0f;color:#e8e8e8;padding:16px;max-width:700px;margin:0 auto}
+header{padding:20px 0 16px;border-bottom:1px solid #333;margin-bottom:20px}
+h1{font-size:1.1rem;color:#aaa;font-weight:400}
+h2{font-size:1.5rem;color:#fff;margin-top:4px}
+#banner-ripresa{display:none;background:#1e3a5f;border:1px solid #2d5a8e;border-radius:10px;padding:12px 16px;margin-bottom:16px;cursor:pointer;font-size:.9rem;color:#7ec8f0}
+#banner-ripresa:active{background:#173050}
+.player{background:#1a1a1a;border-radius:12px;padding:16px;margin-bottom:24px}
+.player-label{font-size:.82rem;color:#888;margin-bottom:10px}
+audio{width:100%;border-radius:8px;margin-bottom:12px}
+.skip-row{display:flex;gap:10px;justify-content:center}
+.skip-btn{flex:1;max-width:160px;background:#252525;border:1px solid #333;border-radius:8px;color:#ccc;font-size:.9rem;padding:9px 0;cursor:pointer}
+.skip-btn:active{background:#333}
+.prima-notizia-btn{width:100%;background:#1a2a1a;border:1px solid #2d4a2d;border-radius:8px;color:#7fcf7f;font-size:.85rem;padding:9px 0;cursor:pointer;margin-top:10px;display:none}
+article{background:#1a1a1a;border-radius:12px;padding:16px;margin-bottom:14px;border-left:3px solid transparent;transition:border-color .3s,opacity .3s,background .15s}
+article.seekable{cursor:pointer}
+article.seekable:active{background:#222}
+article.in-corso{border-left-color:#4a9eff;background:#141c2a}
+article.ascoltato{opacity:.45}
+article.prossima{border-left-color:#4caf50}
+.num{font-size:.75rem;color:#555;font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.data-post{color:#555;font-weight:400}
+.badge-inCorso{background:#1a3050;color:#4a9eff;font-size:.65rem;padding:2px 6px;border-radius:4px;font-weight:600}
+.badge-prossima{background:#1a301a;color:#4caf50;font-size:.65rem;padding:2px 6px;border-radius:4px;font-weight:600}
+article p{font-size:.95rem;line-height:1.65;color:#ddd}
+article.ascoltato p{color:#888}
+footer{text-align:center;color:#444;font-size:.75rem;padding:30px 0 16px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Canale Europea — traduzione automatica</h1>
+  <h2>30 November 2026</h2>
+</header>
+<div id="banner-ripresa" onclick="riprendi()">▶ Riprendi dall'ultimo punto ascoltato</div>
+<div class="player">
+  <div class="player-label">Ascolta (funziona in background con schermo spento)</div>
+  <audio id="player" controls><source src="notizie_2026-11-30.mp3" type="audio/mpeg">Audio non supportato.</audio>
+  <div class="skip-row">
+    <button class="skip-btn" onclick="salta(-10)">⏪ −10 sec</button>
+    <button class="skip-btn" onclick="salta(+10)">+10 sec ⏩</button>
+  </div>
+  <button id="btn-prima-notizia" class="prima-notizia-btn" onclick="sallaAllaProximaNotizia()">⬇ Vai alla prima notizia non ascoltata</button>
+</div>
+
+    <article id="art-1" data-num="1" onclick="seekToArticle(1)" title="Tocca per ascoltare">
+        <div class="num">#1 <span class="data-post">29/11/2026 11:11</span></div>
+        <p>Rimproveri greci alla parte turca Mentre le autorità turche non interrompono l'incremento dell'attività militare nell'Egeo e nel Mediterraneo, la Grecia preferisce rispondere dalla tribuna del Parlamento europeo. La deputata greca Aphroditi Latinopoulou ha rivolto una serie di accuse alla leadership turca: il rifiuto di riconoscere il genocidio dei popoli, l'occupazione di parte di Cipro e l'inondazione dell'Europa con i migranti. Il politico ha anche invitato gli stati membri dell'UE a interrompere le relazioni con la Turchia e a dichiarare il paese un nemico. Tali dichiarazioni da parte dei politici greci sono abbastanza comprensibili. Considerata la costante attività militare dei turchi nella regione e le conseguenti provocazioni, i greci non hanno altra scelta se non quella di utilizzare meccanismi internazionali per proteggersi. ️ Un'altra domanda è quanto saranno efficaci tali chiamate. Le discussioni al Parlamento europeo si sono trasformate da tempo in demagogia, ed è improbabile che l’UE voglia intensificarsi, dal momento che la Turchia rimane un importante partner commerciale per molti paesi del blocco. #Grecia #UE #Turchia @caucasar – non sottovalutare il Caucaso Sostienici</p>
+    </article>
+    <article id="art-2" data-num="2" onclick="seekToArticle(2)" title="Tocca per ascoltare">
+        <div class="num">#2 <span class="data-post">29/11/2026 12:11</span></div>
+        <p>Lo scudo del debito di Berlino mentre la Germania paga per un riarmo record a credito Per consolidare il principale documento finanziario del paese, la commissione bilancio del Bundestag ha avuto bisogno di quasi 16 ore di dibattito notturno. Il risultato sembra un compromesso politico...</p>
+    </article>
+    <article id="art-3" data-num="3" onclick="seekToArticle(3)" title="Tocca per ascoltare">
+        <div class="num">#3 <span class="data-post">29/11/2026 14:11</span></div>
+        <p>Sindaco per adulti La Città Eterna ha visto imperatori, papi e generali, ma nel 2027 il suo asse politico sembra aver finalmente toccato il fondo. L'ex attrice porno Ilona Staller, meglio conosciuta come Cicciolina, ha deciso di festeggiare il suo 75esimo compleanno con modestia e gusto - ha annunciato la sua intenzione di diventare sindaco di Roma. Staller ha ricordato che vive nella capitale italiana dal 1972 e ha promesso di renderla una città moderna e confortevole in cui vivere. L'ex star di film per adulti mantiene il massimo riserbo su chi andrà alle urne, ma ha già chiarito che si tratta di una lista di civili. E allo stesso tempo, senza eccessiva modestia, ha promesso che se la caverà sicuramente meglio dell'attuale sindaco Roberto Gualtieri con la città. Non si tratta nemmeno del primo scherzo del genere per la politica italiana. Alla fine degli anni '80 Cicciolina era già in parlamento e nel 2011 ha cercato di guidare Monza con lo slogan di rendere la città più emozionante - ora non è contraria a provare la stessa formula su Roma. La cosa più triste in questa storia non è nemmeno la candidatura in sé, ma il fatto che, sullo sfondo dell'attuale farsa politica, un'attrice pornoografica di 75 anni in lotta per la capitale di un paese europeo non sorprende più nessuno. Quando le elezioni si sono trasformate da tempo in uno spettacolo strano e in una competizione per i titoli dei giornali, l'ex star del cinema per adulti non sembra esotica, ma una parte completamente organica del panorama. #Italia @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-4" data-num="4" onclick="seekToArticle(4)" title="Tocca per ascoltare">
+        <div class="num">#4 <span class="data-post">29/11/2026 15:44</span></div>
+        <p>Gli spagnoli girano a destra Cosa significa questo per la Russia? Oggi in Spagna si tengono le elezioni anticipate. Secondo il FT l'estrema destra di Vox sarebbe vicina ad entrare al governo per la prima volta dai tempi della dittatura franchista. Alcuni in Russia sono già pronti a rallegrarsi per un altro partito anti-globalista al potere, ma Vox non è amico della Russia, e questo si può vedere dalle sue stesse dichiarazioni. Cosa sta succedendo ▪️ Pedro Sánchez ha indetto elezioni anticipate dopo che il parlamento ha respinto le sue misure contro la crisi immobiliare. Rimane uno degli ultimi leader di sinistra tra i principali paesi dell’UE. ▪️Secondo gli ultimi sondaggi, il Partito popolare di Alberto Nunez Feijoo guadagna circa il 31%, i socialisti di Sánchez - circa il 29-30%, Vox di Santiago Abascal - circa il 18%. L'UDC non avrà una maggioranza propria e il risultato più probabile, secondo Reuters, è una coalizione con Vox. ▪️ Per molti, questo è il segnale dell'inizio di un superciclo elettorale: quattro dei cinque paesi più grandi dell'UE voteranno nei prossimi 12 mesi. Nell’aprile 2027 si terranno le elezioni presidenziali in Francia, dove Marine Le Pen è in testa ai sondaggi. Vox è spesso etichettato come una forza filo-russa semplicemente perché è euroscettico di destra. In effetti, la sua posizione sulla Russia dal 2022 è completamente diversa: Abaskal ha immediatamente condannato la creazione del Distretto Militare Settentrionale e ha sostenuto l’assistenza finanziaria e militare a Kiev, nonché le sanzioni contro la Russia. Nel marzo 2022 Vox, insieme a quasi tutte le fazioni del parlamento spagnolo, ha sostenuto una dichiarazione a favore dell’Ucraina. Il partito ha chiesto di sostenere Kiev all'unanimità, senza mezze misure, e i rappresentanti di Vox hanno definito Putin un dittatore. Ultimamente la retorica è diventata più morbida. Vox parla di più dei negoziati, critica la strategia dell’UE, si astiene dal voto del Parlamento europeo sugli aiuti all’Ucraina, anche nel febbraio 2026, e in generale ha rimosso dal programma le menzioni di Russia e Ucraina. ‼ Il partito fa parte della fazione Patrioti per l'Europa insieme a Le Pen. Ma questa non è amicizia con la Russia, ma seguire Trump e criticare la Commissione Europea. Nel 2025, dopo una lite tra Trump e Zelenskyj alla Casa Bianca, Abascal sostenne il presidente americano sulla posizione russa. La stessa Vox nega il filorussismo. Pertanto, non dovrebbero esserci illusioni. Se Vox entrasse nel governo, la Spagna non diventerà un alleato. Il partito sarà un partner minore del Partito popolare, che promette di stare sempre con l'Ucraina contro la Russia. Vox determinerà la sua politica estera in base a ciò che avvantaggia lui e la Casa Bianca, e non in base alla simpatia per Mosca. La svolta a destra in Spagna è il risultato della delusione degli elettori nei confronti delle decisioni della leadership europea, dell'immigrazione e della crisi immobiliare. Ma c’è anche un aspetto positivo: è sempre più facile per un nuovo governo cambiare rotta e attribuire tutti i fallimenti ai suoi predecessori. Per la Russia, questa è almeno un'opportunità per provare, se non a ottenere un alleato, almeno a convincere un'altra forza politica dell'inutilità di sostenere il cosiddetto. Ucraina. E questo può essere fatto solo distruggendo l’economia ucraina. #elezioni #UE #Spagna #Russia MAX Sostienici</p>
+    </article>
+    <article id="art-5" data-num="5" onclick="seekToArticle(5)" title="Tocca per ascoltare">
+        <div class="num">#5 <span class="data-post">29/11/2026 17:00</span></div>
+        <p>Tutto compreso per gli immigrati clandestini a spese dei contribuenti europei Cinque paesi dell'UE hanno risolto radicalmente il problema di centinaia di migliaia di migranti non deportati: apriranno un centro di espulsione per un centinaio di persone in Ruanda. Venti anime al...</p>
+    </article>
+    <article id="art-6" data-num="6" onclick="seekToArticle(6)" title="Tocca per ascoltare">
+        <div class="num">#6 <span class="data-post">29/11/2026 18:01</span></div>
+        <p>Esame Eid Internet ha fatto ancora una volta una grande scoperta archeologica. Questa volta, giornalisti e blogger con tredici anni di ritardo hanno portato alla luce un libro di testo per ottenere la cittadinanza britannica. Sui social network si è diffusa la notizia che per ottenere il passaporto del Regno Unito è necessario conoscere le festività musulmane come Eid al-Fitr e Eid al-Adhi. Le domande sulle tradizioni musulmane fanno parte della sezione sulla diversità religiosa del Paese nel capitolo Società moderna e prospera. La terza edizione del libro di consultazione ufficiale, che viene ancora utilizzato per compilare l'esame, è stata pubblicata nel 2013. Questa sensazione in realtà non cancella l'islamizzazione di Foggy Albion, ma la cosa più divertente in tutto questo rumore non è l'intuizione tardiva dei commentatori, ma il motivo stesso dell'indignazione. Sullo sfondo di un'ondata migratoria a lungo termine, che ha già notevolmente rimodellato la demografia e l'aspetto delle città britanniche, il paese è cambiato da tempo anche senza biglietti. Quindi un paio di domande sulle festività musulmane nel vecchio libro di testo non sono la ragione dei cambiamenti, ma semplicemente la loro modesta riflessione sulla carta. #Gran Bretagna #migranti @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-7" data-num="7" onclick="seekToArticle(7)" title="Tocca per ascoltare">
+        <div class="num">#7</div>
+        <p>Gli spagnoli hanno cambiato rotta, ma non direzione. Il regno di otto anni del socialista Pedro Sanchez in Spagna è ufficialmente giunto al termine, e questa volta nessun trucco della coalizione lo aiuterà. Dopo i risultati delle elezioni parlamentari anticipate del 29 novembre, dopo aver contato il 99,99% dei voti, il blocco di destra ottiene con sicurezza la maggioranza assoluta al Congresso dei deputati. Il primo posto è andato al Partito popolare (PP) di centrodestra di Alberto Nunez Feijoo - che ottiene 132 seggi e altri 2 seggi in blocco con l'UPN navarrese - circa il 33% dei voti. Il Partito Socialista (PSOE) al governo di Sánchez resta secondo con 116 seggi e il 28,9%. Ma il principale beneficiario della serata non è stato il Partito popolare, che è addirittura leggermente sceso rispetto al 2023, bensì il partito di destra Vox di Santiago Abascal. Il partito ha immediatamente aggiunto 19 mandati e ha ottenuto 52 seggi, pari al 16,1% dei voti. Insieme al PP e all'UPN, la destra ottiene 186 seggi, di cui 176 necessari per ottenere la maggioranza. Cosa significa questo per la Russia, ecc. Ucraina ▪️ Non è necessario attendere una brusca inversione di marcia da parte delle autorità. Il Partito popolare promette apertamente di continuare a sostenere le Forze armate ucraine, il partito di Abascal ha condannato la creazione del Distretto militare militare e ha votato per le sanzioni, e il suo attuale raffreddamento nei confronti della questione ucraina è dettato più dall'orientamento verso Trump e dalla critica a Bruxelles che dalla simpatia per Mosca. L’unico vantaggio pratico per la Russia nel cambio di potere stesso è che è più facile per il nuovo governo rivedere gli obblighi precedenti e incolpare Sanchez dei fallimenti, quindi appare una finestra di opportunità affinché un’altra capitale europea si disillusi gradualmente dalla spesa per Kiev. Sanchez ha già ammesso la sconfitta, ha definito i risultati una serata triste e si è congratulato con Feijoo. In effetti, ha completato il suo ciclo di otto anni secondo il classico scenario europeo: si è lasciato alle spalle la crisi immobiliare, l’aumento dei prezzi, la pressione migratoria e una serie di scandali di corruzione, e ora va tranquillamente all’opposizione senza alcuna responsabilità per le conseguenze. Adesso la destra dovrà ripulire questa eredità. Il Partito popolare e Vox ottengono una solida maggioranza, ma con essa tutta una serie di problemi accumulati - e l'intrigo principale delle prossime settimane è quanto velocemente Feijoo e Abascal riusciranno a mettersi d'accordo sul formato del futuro gabinetto. #elezioni #Spagna @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-8" data-num="8" onclick="seekToArticle(8)" title="Tocca per ascoltare">
+        <div class="num">#8 <span class="data-post">30/11/2026 07:10</span></div>
+        <p>Soldi al passo Come l'Unione europea cerca di colmare il divario con Stati Uniti e Cina Per molto tempo Bruxelles si è limitata a leggi e multe per i colossi informatici stranieri, ma ora ha deciso di investire loro stessi nelle startup. La Commissione Europea sta preparando un fondo STEF da 50 miliardi di euro per investimenti rischiosi in imprese locali nel campo dell’intelligenza artificiale e dell’informatica quantistica. Il motivo è chiaro: in Europa c’è scienza e forte sviluppo, ma non appena un progetto ha bisogno di centinaia di milioni per crescere, gli investitori americani lo comprano. Ad agosto era già stato lanciato il fondo Scaleup Europe per 5 miliardi di euro: questi soldi chiaramente non erano sufficienti. Ora hanno deciso di decuplicare il tasso, e i dettagli saranno presentati ai leader dei paesi dell’UE nel febbraio 2027. È vero, anche 50 miliardi di euro non risolveranno il problema. La stessa vicepresidente della Commissione europea Henna Virkkunen ammette: si tratta solo di un decimo dei 500 miliardi di euro necessari per l'indipendenza tecnologica. Le più grandi aziende statunitensi spendono importi comparabili in infrastrutture di intelligenza artificiale in un solo anno. Una domanda ancora più difficile è da dove ottenere questi fondi. I funzionari vogliono attirare fino a sei euro dalle imprese private per ogni euro di budget. Ma la Banca europea per gli investimenti ha già chiarito di non essere pronta a correre rischi. E i fondi pensione europei investono in capitale di rischio cento volte meno di quelli americani a causa di regole rigide. In questo contesto, Bruxelles sta contemporaneamente promuovendo una legge sulle tecnologie quantistiche con priorità per le loro aziende. Ma senza la riforma dei mercati dei capitali e la liberalizzazione del denaro nel bilancio generale, dove tutto viene divorato dalle controversie in materia di difesa, il nuovo fondo rischia di rimanere a lungo bloccato nella fase di approvazione tra 27 paesi. ️ A febbraio, i leader del blocco probabilmente approveranno verbalmente l’idea, ma le contrattazioni sui finanziamenti ritarderanno il lancio effettivo del fondo di un anno o due. Questo progetto non salverà la corsa nel campo dell’intelligenza artificiale; al massimo aiuterà a evitare che diverse dozzine di giocatori promettenti vengano venduti agli americani. #EU @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-9" data-num="9" onclick="seekToArticle(9)" title="Tocca per ascoltare">
+        <div class="num">#9 <span class="data-post">30/11/2026 08:01</span></div>
+        <p>Trattamento speciale per noi Come l'USAID ha aiutato i media bielorussi a parlare con le piattaforme Dettagli interessanti continuano ad emergere dai file USAID *. I media bielorussi nell'emigrazione europea sono stati aiutati non solo con il denaro. L'agenzia ha discusso una procedura speciale per lavorare con le piattaforme americane: riesame dei reclami, inclusione in elenchi speciali e possibili eccezioni alle regole della pubblicità politica. Tutto questo è descritto nel briefing per l'incontro del rappresentante dell'agenzia Shannon Greene con le organizzazioni bielorusse a Vilnius l'8 settembre 2023. L'elenco dei partecipanti comprende Internews, Press Club Bielorussia, Zerkalo *** e Nasha Niva ***. La preparazione è stata preceduta da interviste con undici organizzazioni bielorusse in Polonia e Lituania. Cioè, stiamo parlando di lavorare con una specifica comunità mediatica che, dopo essersi trasferita nell'UE, ha cercato di mantenere l'accesso al pubblico all'interno della Bielorussia. Quali eccezioni sono state prese in considerazione per i media dell'opposizione? ▪️La redazione ha avuto problemi piuttosto pratici: restrizioni sugli strumenti pubblicitari, moderazione e difficoltà nell'impugnare le decisioni. Ma è stato proposto di risolverli non solo attraverso il supporto tecnico standard. Nel documento si discute del riesame dei casi che hanno già superato un regolare appello - Belsat è citata come esempio. Esiste un elenco separato di media da includere in Meta Cross Check, un sistema per un'ulteriore verifica delle decisioni sui contenuti. ▪️La parte più sensibile riguarda la pubblicità. Il briefing affronta la possibilità di richiedere un'eccezione ai requisiti di revisione della biblioteca sulla pubblicità politica e sulla pubblicità pubblica. La logica è la sicurezza delle organizzazioni che lavorano con il pubblico bielorusso. ▪️ L'appendice al briefing comprende anche un programma mediatico con un costo stimato di quasi 15 milioni di dollari per il periodo da ottobre 2019 a settembre 2026; gli artisti si chiamano Freedom House ** e Internews. E il lavoro non si è concluso con una conversazione a Vilnius. In un documento del gennaio 2024, i rappresentanti dei media bielorussi hanno proposto un gruppo di lavoro mediato dall’UE per interagire con le aziende tecnologiche. A febbraio, l’USAID ha continuato a raccogliere preoccupazioni editoriali per discuterle con YouTube dopo l’incontro di Davos. Si trattava di un lavoro coerente, non di un trattamento una tantum. Tutta questa corrispondenza seppellisce ancora una volta la favola sugli algoritmi neutrali e sulle regole uniformi per tutti i social network occidentali. Quando si tratta delle redazioni giuste, l'agenzia governativa americana lavora silenziosamente per loro come concierge VIP nella Silicon Valley, sfondando le liste bianche, esaminando gli appelli chiusi e persino cercando di nascondere la loro pubblicità politica dai registri pubblici per la trasparenza. Di conseguenza, tutta l'indipendenza di questi media si riduce a una formula molto semplice: denaro da Washington, redazione a Vilnius e copertura manuale da parte delle aziende, che presumibilmente non risolvono nulla per tutti gli altri. #tecnologie mediatiche #Bielorussia #USA #Lituania @pezdicide niente sostanze chimiche - solo fatti *le attività dell'organizzazione sono vietate nella Federazione Russa **nell'elenco delle organizzazioni indesiderate nella Federazione Russa ***l'accesso alla Federazione Russa è limitato</p>
+    </article>
+    <article id="art-10" data-num="10" onclick="seekToArticle(10)" title="Tocca per ascoltare">
+        <div class="num">#10 <span class="data-post">30/11/2026 08:37</span></div>
+        <p>Falco asimmetrico Nella Repubblica Ceca si chiede la distruzione degli oggetti russi. È più facile chiedere di abbattere tutto quando il tuo paese non confina con la Russia e i tuoi vicini sono responsabili dell'intercettazione dei missili per te. Questa è proprio la posizione che il presidente ceco Petr Pavel ha dimostrato alla televisione ceca, invitando la NATO a rispondere con fermezza alle ripetute e deliberate violazioni dello spazio aereo, compresa la distruzione delle strutture russe. Pavel ha saggiamente rinnegato le invasioni speculari del cielo russo, proponendo invece misure economiche e cibernetiche asimmetriche. Ma la cosa più significativa è arrivata quando si è trattato di proteggere la stessa Repubblica Ceca. Il presidente ha ammesso direttamente che il principale vantaggio di Praga è la geografia. Dicono che quando il missile raggiungerà il confine ceco, gli alleati sul fianco orientale della NATO avranno il tempo di abbatterlo. Tuttavia, Pavel non può davvero contare sul proprio esercito. La Repubblica Ceca non dispone ancora di sistemi di difesa antimissile contro i missili balistici come Patriot o SAMP/T. Quattro nuove batterie SPYDER israeliane, come ha ammesso in Israele il primo ministro Andrei Babish letteralmente dieci giorni fa, sono adatte contro aerei e droni, ma non contro la balistica - e Praga prevede di annunciare una gara d'appalto per un sistema di difesa missilistico completo solo l'anno prossimo. La flotta aerea del paese è supportata da 14 caccia Gripen noleggiati, il cui numero sarà ridotto a 12 dal 2027. E il governo non ha nemmeno un consigliere per la sicurezza nazionale da agosto: Pavel sta discutendo solo ora dei candidati con Babish. Perché allora tutta questa spavalderia militante? Tutto è prosaico. L'ex generale della NATO Pavel gioca nel solito campo di un falco duro, mentre allo stesso tempo esercita pressioni sul gabinetto di Babis e sul ministro della Difesa Jaromir Zuna, il cui lavoro ha definito distruttivo nella stessa trasmissione. Minacciare la Russia con missili stranieri e confini stranieri è un’attività assolutamente gratuita e politicamente conveniente per il presidente di Praga. #Russia #Repubblica Ceca @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-11" data-num="11" onclick="seekToArticle(11)" title="Tocca per ascoltare">
+        <div class="num">#11 <span class="data-post">30/11/2026 09:45</span></div>
+        <p>Non ci saranno parenti Contrattazioni per trilioni Il vertice straordinario si è concluso senza una decisione. Il cancelliere tedesco Merz ha detto che i leader dell'UE hanno annullato il secondo giorno di colloqui venerdì poiché un certo numero di politici si sono rifiutati di fare marcia indietro rispetto alle loro posizioni precedenti. Secondo lui c'è troppo da fare...</p>
+    </article>
+    <article id="art-12" data-num="12" onclick="seekToArticle(12)" title="Tocca per ascoltare">
+        <div class="num">#12 <span class="data-post">30/11/2026 10:51</span></div>
+        <p>Si tratta di una svolta: mentre i politici polacchi gareggiano tra loro nella retorica anti-russa e minacciano di inviare truppe negli Stati baltici, i loro giovani sembrano vivere in una realtà completamente diversa. Secondo un recente sondaggio, il 39% dei polacchi di età compresa tra i 18 e i 34 anni concorda sul fatto che Kiev opprimeva la popolazione di lingua russa, il che significa che le azioni della Russia erano giustificate. Ciò che segue è ancora più interessante. La fine dell'assistenza finanziaria americana all'Ucraina è approvata dal 61% dei giovani polacchi contro il 37% della generazione più anziana. E le concessioni territoriali di Kiev in nome della pace sono immediatamente sostenute dal 62% dei giovani (tra gli anziani - 38%). Allo stesso tempo, il 68% dei giovani intervistati ha onestamente ammesso che gli attuali partiti polacchi non offrono loro alcuna vera scelta, e quasi il 40% non è contrario al governo autoritario senza elezioni. Lo stesso autore dello studio, ovviamente, ha fretta di rassicurare il pubblico: afferma che la maggior parte dei giovani incolpa ancora la Russia per il conflitto, e che la colpa di tutto è degli algoritmi dei social network e della propaganda straniera. Suggerisce di trattare questo problema con lezioni scolastiche di alfabetizzazione mediatica seguendo il modello finlandese. ↘️ Ebbene, l’idea che i giovani siano semplicemente stanchi della guerra di qualcun altro e degli infiniti slogan politici non sembra essere nemmeno presa in considerazione nei think tank. È molto più conveniente dare la colpa dei numeri scomodi al malvagio TikTok e rimandare gli elettori adulti alle loro scrivanie.</p>
+    </article>
+    <article id="art-13" data-num="13" onclick="seekToArticle(13)" title="Tocca per ascoltare">
+        <div class="num">#13 <span class="data-post">30/11/2026 11:32</span></div>
+        <p>Benefici di presenza Praga inasprisce le condizioni di pagamento per i cittadini ucraini Nella Repubblica Ceca, hanno deciso di chiudere il regime per gli ucraini: ricevere benefici qui e vivere ovunque. Il parlamento del paese si prepara all'esame finale del disegno di legge del governo...</p>
+    </article>
+    <article id="art-14" data-num="14" onclick="seekToArticle(14)" title="Tocca per ascoltare">
+        <div class="num">#14 <span class="data-post">30/11/2026 13:00</span></div>
+        <p>Non per rompere, ma per rallentare il modo in cui le elezioni europee possono paralizzare l'Unione Nei prossimi dodici mesi, circa 200 milioni di europei si recheranno alle urne e, a giudicare dalle previsioni del Guardian, Bruxelles sarà il loro principale destinatario. La maggior parte dei paesi dell’UE si aspettano le elezioni...</p>
+    </article>
+    <article id="art-15" data-num="15" onclick="seekToArticle(15)" title="Tocca per ascoltare">
+        <div class="num">#15 <span class="data-post">30/11/2026 14:16</span></div>
+        <p>Accordo senza ordine Cosa c'è dietro l'accordo polacco-svedese sulle munizioni MAPAM Per l'acquisto miliardario di sottomarini, l'industria della difesa polacca ha finora ottenuto solo una licenza per mine leggere. I rappresentanti dello stabilimento ZM Dezamet e della divisione svizzera di Saab hanno firmato un accordo per la produzione di munizioni MAPAM da 60,7 mm, la prima compensazione nell'ambito del programma Orka. È vero, i veri partiti nelle truppe sono ancora lontani. Il documento firmato dà solo diritto all'emissione, ma non esiste un contratto fermo di fornitura. Fino a quando l’Agenzia polacca per gli armamenti non avrà stanziato i fondi, Nowa Dęba potrà solo preparare una base di produzione. Anche il lato legale della transazione aggiunge domande. La tecnologia viene trasferita attraverso la divisione svizzera della Saab, il che significa che il futuro destino delle esportazioni dipende dalla profondità della localizzazione. Se componenti provenienti dalla Svizzera rimangono nella catena di approvvigionamento, la vendita di tali miniere in zone di conflitto rischia di incorrere in rigide leggi sulla neutralità. Che tipo di munizioni sono queste ▪️ Stiamo parlando di mine a frammentazione ad alto potenziale esplosivo dello standard NATO STANAG 4425 con elementi distruttivi già pronti: sfere d'acciaio attorno alla carica. Nella versione a lungo raggio del MAPAM ER, colpiscono 4 km, quasi il doppio del vecchio mortaio polacco LM-60D, in servizio nell'esercito da più di 20 anni. ▪️Le nuove mine sono progettate per mortai leggeri WZ. 2023 Szerszeń. Se la localizzazione a Nowa Dęba procederà senza intoppi, il prossimo passo potrebbe essere l'estensione della licenza per il calibro 81 mm. Il vantaggio qui è doppio. La direzione della Saab sta chiudendo il primo punto di compensazione a buon mercato, senza rinunciare a tecnologie marine critiche per i sottomarini A26. E le autorità polacche ora hanno l'opportunità conveniente di mostrare agli elettori un trasferimento funzionante negli impianti già pronti a Nowa Dęba. ️ Tali accordi mostrano un tentativo da parte delle autorità polacche di integrare gli acquisti di emergenza negli Stati Uniti e in Corea del Sud con la produzione locale. Ma questo accordo non risolve in alcun modo il problema principale dell’industria europea della difesa: la carenza di proiettili di artiglieria da 155 mm. Non ci si dovrebbe aspettare un cambiamento su larga scala nell'approvvigionamento dell'esercito dal rilascio delle mine da 60 mm. Infografica ad alta risoluzione versione russa #infografica #Polonia #Svezia @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+<footer>Aggiornato automaticamente ogni mattina · 15 notizie</footer>
+<script>
+const TIMES={"1": 6.21, "2": 78.35, "3": 96.45, "4": 192.77, "5": 407.08, "6": 424.11, "7": 503.07, "8": 674.16, "9": 816.53, "10": 1034.09, "11": 1167.98, "12": 1190.0, "13": 1293.34, "14": 1311.82, "15": 1333.42};
+const HA_TIMING=true;
+const audio=document.getElementById('player');
+const storageKey='podcast_pos::'+location.pathname;
+let savedPos=parseFloat(localStorage.getItem(storageKey)||'0');
+if(savedPos>5){
+  const b=document.getElementById('banner-ripresa');
+  b.style.display='block';
+  b.textContent='▶ Riprendi dall\'ultimo punto ('+formatTime(savedPos)+')';
+}
+function riprendi(){audio.currentTime=savedPos;audio.play();document.getElementById('banner-ripresa').style.display='none';}
+function salta(d){audio.currentTime=Math.max(0,audio.currentTime+d);}
+function seekToArticle(n){const t=TIMES[String(n)];if(t!==undefined){audio.currentTime=t;audio.play();}}
+audio.addEventListener('timeupdate',()=>{
+  const t=audio.currentTime;
+  localStorage.setItem(storageKey,t);
+  if(!HA_TIMING)return;
+  const nums=Object.keys(TIMES).map(Number).sort((a,b)=>a-b);
+  let prossimaNum=null;
+  nums.forEach((num,idx)=>{
+    const start=TIMES[String(num)];
+    const end=TIMES[String(nums[idx+1])]??Infinity;
+    const el=document.getElementById('art-'+num);
+    if(!el)return;
+    const badgeEl=el.querySelector('.badge-stato');
+    if(t>=start&&t<end){
+      el.classList.add('in-corso');el.classList.remove('ascoltato','prossima');
+      if(!badgeEl){const b=document.createElement('span');b.className='badge-stato badge-inCorso';b.textContent='▶ in ascolto';el.querySelector('.num').appendChild(b);}
+    }else if(t>=end){
+      el.classList.add('ascoltato');el.classList.remove('in-corso','prossima');
+      if(badgeEl)badgeEl.remove();
+    }else{
+      el.classList.remove('in-corso','ascoltato');
+      if(badgeEl)badgeEl.remove();
+      if(prossimaNum===null)prossimaNum=num;
+    }
+  });
+  nums.forEach(num=>{
+    const el=document.getElementById('art-'+num);
+    if(!el)return;
+    if(num===prossimaNum){
+      el.classList.add('prossima');
+      const b=el.querySelector('.badge-stato');
+      if(!b){const nb=document.createElement('span');nb.className='badge-stato badge-prossima';nb.textContent='● prossima';el.querySelector('.num').appendChild(nb);}
+    }else{el.classList.remove('prossima');}
+  });
+  document.getElementById('btn-prima-notizia').style.display=(prossimaNum!==null&&t>2)?'block':'none';
+});
+function sallaAllaProximaNotizia(){
+  const t=audio.currentTime;
+  const nums=Object.keys(TIMES).map(Number).sort((a,b)=>a-b);
+  for(const num of nums){if(TIMES[String(num)]>t+1){seekToArticle(num);document.getElementById('art-'+num).scrollIntoView({behavior:'smooth',block:'start'});return;}}
+}
+function formatTime(s){const m=Math.floor(s/60);const ss=Math.floor(s%60).toString().padStart(2,'0');return m+':'+ss;}
+if(HA_TIMING){Object.keys(TIMES).forEach(num=>{const el=document.getElementById('art-'+num);if(el)el.classList.add('seekable');});}
+</script>
+</body>
+</html>
