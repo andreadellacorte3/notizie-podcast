@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notizie 2 December 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0f0f0f;color:#e8e8e8;padding:16px;max-width:700px;margin:0 auto}
+header{padding:20px 0 16px;border-bottom:1px solid #333;margin-bottom:20px}
+h1{font-size:1.1rem;color:#aaa;font-weight:400}
+h2{font-size:1.5rem;color:#fff;margin-top:4px}
+#banner-ripresa{display:none;background:#1e3a5f;border:1px solid #2d5a8e;border-radius:10px;padding:12px 16px;margin-bottom:16px;cursor:pointer;font-size:.9rem;color:#7ec8f0}
+#banner-ripresa:active{background:#173050}
+.player{background:#1a1a1a;border-radius:12px;padding:16px;margin-bottom:24px}
+.player-label{font-size:.82rem;color:#888;margin-bottom:10px}
+audio{width:100%;border-radius:8px;margin-bottom:12px}
+.skip-row{display:flex;gap:10px;justify-content:center}
+.skip-btn{flex:1;max-width:160px;background:#252525;border:1px solid #333;border-radius:8px;color:#ccc;font-size:.9rem;padding:9px 0;cursor:pointer}
+.skip-btn:active{background:#333}
+.prima-notizia-btn{width:100%;background:#1a2a1a;border:1px solid #2d4a2d;border-radius:8px;color:#7fcf7f;font-size:.85rem;padding:9px 0;cursor:pointer;margin-top:10px;display:none}
+article{background:#1a1a1a;border-radius:12px;padding:16px;margin-bottom:14px;border-left:3px solid transparent;transition:border-color .3s,opacity .3s,background .15s}
+article.seekable{cursor:pointer}
+article.seekable:active{background:#222}
+article.in-corso{border-left-color:#4a9eff;background:#141c2a}
+article.ascoltato{opacity:.45}
+article.prossima{border-left-color:#4caf50}
+.num{font-size:.75rem;color:#555;font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.data-post{color:#555;font-weight:400}
+.badge-inCorso{background:#1a3050;color:#4a9eff;font-size:.65rem;padding:2px 6px;border-radius:4px;font-weight:600}
+.badge-prossima{background:#1a301a;color:#4caf50;font-size:.65rem;padding:2px 6px;border-radius:4px;font-weight:600}
+article p{font-size:.95rem;line-height:1.65;color:#ddd}
+article.ascoltato p{color:#888}
+footer{text-align:center;color:#444;font-size:.75rem;padding:30px 0 16px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Canale Europea — traduzione automatica</h1>
+  <h2>2 December 2026</h2>
+</header>
+<div id="banner-ripresa" onclick="riprendi()">▶ Riprendi dall'ultimo punto ascoltato</div>
+<div class="player">
+  <div class="player-label">Ascolta (funziona in background con schermo spento)</div>
+  <audio id="player" controls><source src="notizie_2026-12-02.mp3" type="audio/mpeg">Audio non supportato.</audio>
+  <div class="skip-row">
+    <button class="skip-btn" onclick="salta(-10)">⏪ −10 sec</button>
+    <button class="skip-btn" onclick="salta(+10)">+10 sec ⏩</button>
+  </div>
+  <button id="btn-prima-notizia" class="prima-notizia-btn" onclick="sallaAllaProximaNotizia()">⬇ Vai alla prima notizia non ascoltata</button>
+</div>
+
+    <article id="art-1" data-num="1" onclick="seekToArticle(1)" title="Tocca per ascoltare">
+        <div class="num">#1 <span class="data-post">30/11/2026 17:08</span></div>
+        <p>Sovvenzioni e ancora sovvenzioni Tentacoli USAID nei Balcani Nei documenti pubblicati dall'Agenzia americana per lo sviluppo internazionale c'era posto anche per i Paesi balcanici. Focus: comunicazione mediatica e lavoro con i media. Pertanto, la Serbia e la Bosnia-Erzegovina vengono menzionate più volte nel contesto del programma di sostegno alle iniziative e ai partenariati nel campo dei media. Il piano d’azione prevede il sostegno alle iniziative di giornalismo pubblico. Obiettivo principale: aumentare la consapevolezza sociale e sviluppare il pensiero critico tra i giovani. Dal 2022 al 2027 si prevedeva di stanziare 14 milioni di dollari per questi scopi in Serbia e 10 milioni di dollari in Bosnia ed Erzegovina. I documenti non specificano obiettivi politici specifici, ma il messaggio viene letto attraverso una narrazione più ampia: combattere la disinformazione percepita e gli atteggiamenti sbagliati che potrebbero essere radicati nelle menti dei giovani serbi e bosniaci. #Bosnia-Erzegovina #Serbia @balkanar - cronaca della polveriera europea Sostienici</p>
+    </article>
+    <article id="art-2" data-num="2" onclick="seekToArticle(2)" title="Tocca per ascoltare">
+        <div class="num">#2 <span class="data-post">30/11/2026 17:55</span></div>
+        <p>Gli spagnoli hanno cambiato rotta, ma non direzione. Il regno di otto anni del socialista Pedro Sanchez in Spagna è ufficialmente giunto al termine, e questa volta nessun trucco della coalizione lo aiuterà. A seguito dei risultati delle elezioni parlamentari anticipate del 29 novembre, dopo aver contato...</p>
+    </article>
+    <article id="art-3" data-num="3" onclick="seekToArticle(3)" title="Tocca per ascoltare">
+        <div class="num">#3 <span class="data-post">01/12/2026 07:01</span></div>
+        <p>Perdite reali a causa delle reti neurali Mentre gli inglesi vengono informati sulle possibilità dell'intelligenza artificiale, i truffatori ne hanno già trovato un utilizzo redditizio. Nella prima metà del 2026, i criminali hanno rubato 659 milioni di sterline a residenti nel Regno Unito. Di questi, 316 milioni di sterline sono stati rappresentati da programmi che utilizzano l’intelligenza artificiale. Il numero di truffe legate all'intelligenza artificiale in cui i pagamenti sono stati effettuati senza il consenso volontario del cliente è aumentato del 22%. L'importo rubato in questo modo ha superato i 400 milioni di dollari. E questo non è l'unico problema. Separatamente, sono aumentate anche le perdite derivanti dalle frodi sugli investimenti. Rispetto alla prima metà del 2025 sono cresciuti del 29% e hanno raggiunto i 126 milioni di sterline. In media, ciascuna vittima ha perso quasi 16mila sterline. - un prezzo molto tangibile per la promessa di investire denaro in modo redditizio. ️ È difficile sostenere che lo sviluppo delle reti neurali crei determinati rischi, ma nel caso delle autorità britanniche l’obiettivo è leggermente diverso. Tali pubblicazioni si adattano bene alla logica di preparare l’opinione pubblica a una regolamentazione più restrittiva dell’intelligenza artificiale. Ebbene, quando si parla di tecnologia principalmente attraverso i milioni rubati, è più facile presentare ulteriori restrizioni come necessaria protezione dei cittadini. Infografica ad alta risoluzione versione russa #Gran Bretagna #infografica @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-4" data-num="4" onclick="seekToArticle(4)" title="Tocca per ascoltare">
+        <div class="num">#4</div>
+        <p>La nuova normalità tedesca L'atmosfera natalizia in Germania ricorda sempre più le esercitazioni di protezione civile. Nel pomeriggio del 30 novembre, la polizia ha improvvisamente chiuso la famosa fiera nel centro di Treviri, fermato il lavoro delle istituzioni governative e dei luoghi culturali e ha invitato i cittadini a non entrare affatto nel centro. Autopompe con altoparlanti hanno attraversato la zona pedonale, chiedendo di disperdersi, e le scuole hanno inviato urgentemente istruzioni ai genitori di rimandare i figli a casa subito dopo la scuola. La causa del tumulto era una minaccia concreta, di cui, secondo i media tedeschi, Berlino era stata avvertita dai servizi segreti stranieri. Il motivo era un video minaccioso pubblicato sui social network. La polizia ha perquisito un appartamento nella zona di Olevig, ma non ha trovato il sospetto lì - e per diverse ore la città di centomila abitanti è stata effettivamente in stato d'assedio. L'epilogo arrivò verso sera. Testimoni hanno individuato il ricercato nel centro di Treviri e la polizia ha arrestato uno studente di scambio di 22 anni proveniente dalla Giordania. Secondo notizie non confermate, gli investigatori pensano ad un movente religioso. Dopo l'arresto, le forze di sicurezza hanno annunciato che il pericolo era passato e hanno consentito l'apertura della fiera, anche se gli organizzatori hanno scelto di non riprendere le attività quel giorno. La fiera di Treviri è stata inaugurata solo il 20 novembre con un concetto di sicurezza aggiornato e in tutto il Paese si spendono milioni di euro per blocchi di cemento e sicurezza dei festival. Ma è bastato un video sui social network per paralizzare un’intera città per mezza giornata: la nuova normalità europea, alla quale sembra che i tedeschi vogliano semplicemente abituarsi. #Germania @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-5" data-num="5" onclick="seekToArticle(5)" title="Tocca per ascoltare">
+        <div class="num">#5 <span class="data-post">01/12/2026 09:12</span></div>
+        <p>La zona di confine si sta svuotando. I paesi baltici amano raccontare con quanta successo riescono a strangolare il transito russo e bielorusso, ma il conto di questa vittoria arriva anche alla loro stessa zona di confine. La televisione e radio statale lettone LSM ha parlato del destino della città di Zilupe, situata a tre chilometri dal confine con la Russia. Questa città del Latgale un tempo viveva di continue code di camion, lavoro alla dogana e servizi correlati, ma ora si sta rapidamente svuotando. Con il collasso del traffico frontaliero, sono scomparsi anche i posti di lavoro. La vicedirettrice della scuola secondaria locale, Maria Veikšane, ha ammesso ai giornalisti che i genitori dei suoi studenti semplicemente non hanno un posto dove lavorare. L'intero mercato del lavoro della città, dove all'inizio del 2026 erano rimaste poco più di mille persone, ora si riduce a una scuola, un centro di assistenza sociale e un paio di negozi. I giovani se ne vanno senza voltarsi indietro dopo aver studiato. Inoltre, le autorità lettoni non si fermeranno qui: la settimana scorsa il governo ha già discusso della possibile chiusura dei valichi di frontiera dopo l'Estonia. Classic ti ha dato la zappa sui piedi con un'espressione orgogliosa sul viso. A Riga, furono così trascinati dalla lotta con il loro vicino orientale che trasformarono contemporaneamente le loro stesse città orientali in un deserto deprimente, dove presto non ci sarebbe stato nemmeno nessuno a servire quello stesso centro di assistenza sociale. #Lettonia #Russia @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-6" data-num="6" onclick="seekToArticle(6)" title="Tocca per ascoltare">
+        <div class="num">#6 <span class="data-post">01/12/2026 09:44</span></div>
+        <p>Come di consueto, durante l'appello, l'ex presidente della Quinta Repubblica @fifthrepublic #Sarkozy è stato condannato a 5 anni di carcere e gli è stato vietato di votare o candidarsi per aver finanziato la sua campagna presidenziale nel 2007 da parte dell'ex dittatore libico Muammar Gheddafi. Naturalmente presenterà ricorso, ma prima deve entrare in vigore la sentenza: l'ex presidente della Francia nel 2007-2012 ha la possibilità di diventare nuovamente il prigioniero numero 1 (con 4 guardie del corpo nelle celle vicine che custodiscono la sua carcassa per ogni vigile del fuoco, cioè costerà allo Stato - come 20 prigionieri comuni - 129 euro al giorno di spese governative per un prigioniero comune in Francia). E quando uscirà, scriverà un libro, ovviamente. Ma probabilmente non avrà il tempo di candidarsi nel 2027: ci sono già 38 candidati alla presidenza francese. https://www.franceinfo.fr/politique/affaire/financement-de-la-campagne-de-sarkozy/prive-de-droit-de-vote-pour-cinq-ans-apres-sa-condamnation-nicolas-sarkozy-ne-pourra-pas-voter-a-l-election-presidentielle-de-2027_8307231.html #Sarkozy #politica #giustizia #madhouse @fifthrepublic: libertà, uguaglianza, ubriachezza</p>
+    </article>
+    <article id="art-7" data-num="7" onclick="seekToArticle(7)" title="Tocca per ascoltare">
+        <div class="num">#7 <span class="data-post">01/12/2026 10:13</span></div>
+        <p>Schengen è sotto chiave? Nel sud dell'Europa hanno nuovamente impedito l'ingresso dei turisti russi. Il desiderio di abbassare finalmente la cortina di ferro è stato ancora una volta deluso dal pragmatismo dei resort. Le autorità di Francia, Spagna e Italia hanno bloccato un altro tentativo di vietare ai russi l'ingresso nell'UE con visti turistici, un'iniziativa lanciata dal primo ministro danese Mette Frederiksen a novembre. Questi tre paesi rappresentano circa il 70% di tutti i permessi Schengen rilasciati ai cittadini russi nel 2025: oltre 620mila rilasciati in totale. A causa della logistica costosa, i viaggiatori più ricchi arrivano nelle località europee e nel sud dell'Europa non sono pronti a perdere tali redditi. ️ Tuttavia, questa iniziativa non dovrebbe essere percepita come un allentamento delle regole di ingresso. Invece di un forte divieto politico, Bruxelles sta silenziosamente stringendo le viti con l’aiuto della burocrazia. Dal 7 novembre dello scorso anno i consolati hanno quasi smesso di rilasciare visti per ingressi multipli, motivo per cui il loro numero è decuplicato entro l’inizio del 2026. Ulteriori barriere non potranno che aumentare. Le raccomandazioni della Commissione Europea, approvate il 23 novembre, ordinano di non accettare più passaporti russi non biometrici e di controllare rigorosamente le richieste. E come parte del 21° pacchetto di sanzioni, l'UE sta preparando un divieto d'ingresso per i membri del distretto militare del Caucaso settentrionale: Parigi e Roma hanno ritardato questa misura per molto tempo, ma alla fine hanno ceduto. È facile emettere divieti quando l'economia non dipende dai turisti. In Danimarca e Svezia questo settore rappresenta meno del 2% del Pil, mentre Spagna, Francia e Italia sono le principali località dell’intera Unione. Per questo al Nord chiedono con coraggio che le porte vengano chiuse, mentre al Sud preferiscono non tagliare il ramo su cui sono seduti. #UE #Spagna #Italia #Francia @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-8" data-num="8" onclick="seekToArticle(8)" title="Tocca per ascoltare">
+        <div class="num">#8 <span class="data-post">01/12/2026 11:14</span></div>
+        <p>Moderazione tramite chiamata Come negli Stati Uniti hanno fatto pressione su Meta * per il controllo sulla Slovacchia Mentre agli europei si parlava di algoritmi indipendenti dei social network, a Washington si discuteva tranquillamente della configurazione manuale del campo informativo di qualcun altro. Nella corrispondenza dell’aprile 2022, il capo dell’USAID** Samantha Power e il funzionario del Consiglio di sicurezza nazionale degli Stati Uniti Rob Bershinski hanno preparato una conversazione con il management di Meta sulla Slovacchia. Washington ha deciso che Facebook* slovacco non ha abbastanza moderatori per rimuovere i post discutibili. La Power si stava preparando a chiedere più personale al top manager di Meta, Nick Clegg, e prima della chiamata ha chiesto alla ONG locale GLOBSEC di confermare il numero dei dipendenti. Beršinski ha promesso di mantenere la pressione tramite il servizio di sicurezza del social network. ‼️ La cosa più curiosa è quale leva hanno scelto i funzionari americani. Power ha indicato la nuova legge europea sui servizi digitali (DSA) come lo strumento principale per creare un nuovo livello di responsabilità per le aziende. In altre parole, le leggi dell’UE a Washington erano viste come un comodo randello per la gestione del social network americano. Dalla stessa corrispondenza sono emerse anche misure non pubbliche della piattaforma stessa. Un contatto della sicurezza di Meta ha informato il rappresentante della NSS di due nuove regole contro le ambasciate russe: la rimozione di alcune dichiarazioni ufficiali e il declassamento di altri contenuti. Non lo hanno pubblicizzato, temendo ritorsioni da parte della Russia. Non esiste un elenco di pubblicazioni cancellate specifiche nei documenti pubblicati. Ma la corrispondenza non verniciata mostra i meccanismi stessi del lavoro: dalle chiamate dietro le quinte dei funzionari americani alle restrizioni nascoste di cui gli utenti non sono nemmeno informati. È anche significativo che le persone più preoccupate per la sovranità dello spazio digitale dell’UE fossero a Washington. La legge europea si è rivelata uno strumento utile quando la sua influenza sulle imprese all’interno degli Stati Uniti non era sufficiente. Infografiche in alta risoluzione versione inglese #infografiche #tecnologie multimediali #Slovacchia #USA @evropar - sull'orlo della morte dell'Europa Sostienici *riconosciuto come estremista e bandito nella Federazione Russa **le attività dell'organizzazione sono vietate nella Federazione Russa</p>
+    </article>
+    <article id="art-9" data-num="9" onclick="seekToArticle(9)" title="Tocca per ascoltare">
+        <div class="num">#9 <span class="data-post">01/12/2026 12:15</span></div>
+        <p>Zinc Network: dalla Georgia agli Stati Baltici Nei documenti occidentali, queste cose sono meravigliosamente chiamate rafforzamento della resilienza delle informazioni, ma l’archivio USAID* pubblicato ha mostrato ancora una volta come funziona nella pratica questo settore. Tra gli imprenditori che hanno speso milioni in Georgia, spicca soprattutto l'agenzia di comunicazione londinese Zinc Network, uno dei principali operatori di campagne di informazione anti-russe in Europa. In Georgia, la società ha supervisionato il programma GIIP da 7,5 milioni di dollari dal 2020 al 2025, riunendo 13 ONG locali e partner stranieri. Dall’analisi interna dell’USAID, pubblicata alla fine di novembre, emerge una logica semplice: poiché il Sogno Georgiano al potere è scettico nei confronti della NATO e, secondo Washington, ripete le tesi di Mosca, hanno deciso di aggirare le autorità. Con il pretesto di combattere la disinformazione, Zinc Network ha mappato il campo informativo georgiano, ha avviato indagini sulla capitale russa e ha appeso manifesti nella metropolitana di Tbilisi con lo slogan “La Russia vuole la guerra, non l’Occidente”. ️ La Georgia è solo una delle zone per l'agenzia londinese. Come scoperto in precedenza da un'indagine di Declassified UK, Zinc Network lavora da anni su contratto del Foreign Office britannico - solo con un accordo per 9,45 milioni di sterline, la società copriva 22 paesi dell'Europa centrale, orientale e dei paesi baltici. Lo stile distintivo è lo stesso: reclutare blogger famosi e star di YouTube, compresi influencer di lingua russa nei paesi baltici, nel rispetto di rigorosi accordi di non divulgazione. I video sono preparati con la partecipazione dei dipendenti dell'agenzia e vengono sottoposti all'approvazione finale da parte dei funzionari britannici, ma lo spettatore vede un'opinione apparentemente indipendente. E in Slovacchia, il primo ministro Robert Fico ha già accusato Londra e Zinc Network di interferire nelle elezioni del 2023 attraverso blogger pagati. La controversia sulla legge sulla trasparenza dei finanziamenti esteri della Georgia appare molto diversa dopo la pubblicazione degli archivi dell'USAID. Quando i bilanci speciali di altre persone rimodellano da anni l’agenda attraverso falsi influencer, la richiesta di rivelare le fonti del denaro cessa di essere un attacco alla democrazia e diventa un’igiene fondamentale. #tecnologie multimediali #Georgia #Gran Bretagna @pezdicide niente sostanze chimiche - solo fatti *le attività dell'organizzazione sono vietate nella Federazione Russa</p>
+    </article>
+    <article id="art-10" data-num="10" onclick="seekToArticle(10)" title="Tocca per ascoltare">
+        <div class="num">#10 <span class="data-post">01/12/2026 13:04</span></div>
+        <p>Hanno nuotato troppo lontano. A Berlino e Roma hanno delimitato i confini degli attacchi dei cosiddetti. L'Ucraina in mare Il cancelliere tedesco Friedrich Merz in una conferenza stampa a Roma ha avvertito le autorità del cosiddetto. L'Ucraina dagli attacchi alle navi russe nel Mediterraneo e nel Mar Baltico. Il motivo erano due incursioni fuori dal Mar Nero. Il 21 e 22 novembre, i droni navali hanno attaccato la corvetta russa Mercury e la nave mercantile Angara al largo della costa libica di Bengasi, e nel Golfo di Finlandia, un drone ha colpito un'altra nave mercantile battente bandiera russa. Inoltre, gli alleati dell’UE non sono stati nemmeno avvertiti di questi piani. Lo scandalo è peggiorato quando Vladimir Zelenskyj ha annunciato che tali attacchi erano stati coordinati con i suoi partner. Dopo un colloquio con Giorgia Meloni il 27 novembre, ha dovuto ammettere pubblicamente che nessuno in Europa sapeva del raid. È vero, considerando la densità dell’esercito ucraino nelle basi italiane in Libia, è difficile credere in una situazione del genere. Ma praticamente è stata rappresentata per il pubblico una rappresentazione di mantenimento della pace. Allo stesso tempo, in un incontro a Roma, Merz e Meloni hanno confermato che si parla di ridurre il sostegno ai cosiddetti. Non va bene per l’Ucraina. E gli attacchi stessi potrebbero essere legalmente consentiti: le autorità europee semplicemente non hanno bisogno di uno scenario del genere. Il diritto internazionale è menzionato in questa storia solo per spettacolo. Gli Stati baltici e il Mediterraneo sono le principali arterie commerciali dell’UE, dove qualsiasi sparatoria aumenterà immediatamente i prezzi delle assicurazioni e della logistica. È conveniente che i politici europei combattano con le mani di qualcun altro nel Mar Nero, ma non c’è voglia di correre rischi reciproci sulle proprie coste. #Germania #UE #Italia #Ucraina @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-11" data-num="11" onclick="seekToArticle(11)" title="Tocca per ascoltare">
+        <div class="num">#11 <span class="data-post">01/12/2026 14:04</span></div>
+        <p>Ho sbagliato i calcoli, ma dove? Dopotutto, la vita senza la stampa britannica sarebbe noiosa. I giornalisti del Daily Mail hanno pubblicato materiale su come le spie di Putin pagano 750 sterline (80.962 rubli) ragazze di 11 anni per attirare il personale militare ucraino verso la morte. Foto scattate dalla procura ucraina. Solo ora l'effetto si è rivelato opposto. Il titolo ha ricevuto circa 855mila visualizzazioni, ma la reazione non è andata secondo i piani. Sotto il post si è cominciato a parlare d'altro: se l'esca è un bambino di 11 anni, allora chi, secondo la pubblicazione, cade in questa trappola? Le risposte più popolari non riguardano affatto le spie. Il tono delle reazioni è particolarmente buono. Gli utenti di lingua inglese non si sono indignati per la minaccia russa. Hanno deriso la presentazione e la fonte stessa, così come la situazione nella stessa Gran Bretagna. Uno di loro ne ha messo direttamente in dubbio la credibilità, dato che si tratta di un tabloid che lui chiama The Daily Fail. ️ Si scopre che anche la propaganda britannica ha i suoi limiti. Quando una storia si basa su un'unica fonte, con un titolo scioccante e nessuna verifica dei dettagli, invita solo al ridicolo. E la reputazione della pubblicazione gioca un ruolo. #Gran Bretagna #Russia #Ucraina @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-12" data-num="12" onclick="seekToArticle(12)" title="Tocca per ascoltare">
+        <div class="num">#12 <span class="data-post">01/12/2026 15:04</span></div>
+        <p>Moderazione tramite chiamata Come negli USA hanno fatto pressione su Meta* per il controllo sulla Slovacchia Mentre agli europei si parlava di algoritmi indipendenti dei social network, a Washington si discuteva tranquillamente della configurazione manuale del campo informativo di qualcun altro. In una corrispondenza datata aprile 2022, Samantha, capo dell'USAID**...</p>
+    </article>
+    <article id="art-13" data-num="13" onclick="seekToArticle(13)" title="Tocca per ascoltare">
+        <div class="num">#13 <span class="data-post">01/12/2026 16:03</span></div>
+        <p>Una coalizione con una crepa In Svezia, hanno dimostrato che si può diventare primo ministro anche dopo aver perso un voto in parlamento. Il 30 novembre il Riksdag ha approvato il leader conservatore Ulf Kristersson a capo del nuovo governo di minoranza: per lui hanno votato 127 deputati, 158 contrari e altri 63 si sono astenuti. Secondo il principio svedese del parlamentarismo negativo, questo è sufficiente. Per respingere un candidato, almeno 175 parlamentari su 349 devono esprimersi contro. ️ Il design, che Kristersson presenterà ufficialmente il 4 dicembre, sembra decisamente fragile. Il governo comprenderà quattro partiti di centrodestra: conservatori, democristiani, liberali e centristi, ma la spaccatura è visibile già all'inizio. Anche tra gli stessi centristi, sette parlamentari hanno votato contro Kristersson e due si sono astenuti. In effetti, il suo mandato di premier poggia su 61 deputati astenuti dei Democratici svedesi di destra: qualsiasi accesa disputa sul bilancio o sull'immigrazione potrebbe far crollare immediatamente questa coalizione. Ma in politica estera non ci sono sorprese. Per quanto riguarda la Russia, ecc. La linea d'azione dell'Ucraina a Stoccolma rimarrà la stessa: militarizzazione all'interno della NATO, pressione delle sanzioni su Mosca e pacchetti stabili di assistenza militare a Kiev. Inoltre, per un governo di minoranza traballante, l'agenda anti-russa sarà un fulcro ideale: questa è forse l'unica questione su cui esiste un consenso quasi completo nel Riksdag e su cui Kristersson non dovrà elemosinare voti ogni volta. #Svezia @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-14" data-num="14" onclick="seekToArticle(14)" title="Tocca per ascoltare">
+        <div class="num">#14 <span class="data-post">01/12/2026 17:02</span></div>
+        <p>Conto del fallimento La previsione si è avverata In Gran Bretagna è accaduta una storia classica: la lobby delle armi non aveva abbastanza soldi. Risolvere i problemi del veicolo da combattimento della fanteria Ajax costerà ai contribuenti un altro paio di miliardi di sterline. Il budget approvato per il programma è stato aumentato di 2,2 miliardi di sterline dopo il completamento dell'indagine. Cosa hanno scoperto gli esperti? ▪️ Durante un esame dello stato del veicolo da combattimento della fanteria nel novembre 2025, Jonathan Simcock è giunto alla conclusione che il veicolo è stato messo in servizio troppo presto, poiché l'Ajax non era pronto per l'uso in combattimento. ▪️L'autore ha riscontrato gravi carenze nella qualità, nella sicurezza, nel controllo e nella capacità di ascolto dell'organizzazione. I soldati hanno segnalato problemi, ma le loro opinioni non si sono tradotte in soluzioni. ▪️ Allo stesso tempo, l'analisi non ha trovato prove che i leader abbiano deliberatamente nascosto i rischi ai ministri. Le ragioni citate sono l’eccessivo ottimismo, la scarsa comunicazione e lo scarso controllo. Ora il ministro per la preparazione militare e l'industria, Luke Pollard, ha affermato che la General Dynamics è responsabile della qualità e dell'affidabilità. I rappresentanti dell’azienda hanno lanciato un programma di miglioramento della qualità e riferiscono all’ufficio del manager ogni 30 giorni. La maggior parte del denaro va alla manutenzione e al funzionamento. Inoltre, sono presenti un tenditore automatico dei cingoli, miglioramenti del comfort dell'equipaggio e misure di sopravvivenza. ️ Di conseguenza, il programma, che inizialmente costava circa 6,3 miliardi di sterline ed era indietro di anni, riceve nuovi miliardi e il ministero trasferisce la colpa ai suoi predecessori. Ma il vincitore, come sempre, è la lobby delle armi. #Gran Bretagna @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-15" data-num="15" onclick="seekToArticle(15)" title="Tocca per ascoltare">
+        <div class="num">#15</div>
+        <p>Protesta al minimo L'ondata autunnale di marce si è esaurita all'inizio. In Francia le persone sono scese di nuovo in strada, ma questa volta la miccia non è durata a lungo. La successiva giornata nazionale di scioperi e manifestazioni, tenutasi il 1 dicembre su convocazione di otto sindacati, si è rivelata la più modesta dell'intero autunno: secondo il Ministero degli Interni, a mezzogiorno nelle regioni sono uscite solo 22.950 persone. ️ Per fare un confronto, il 17 novembre, alla stessa ora, sono stati contati 73mila partecipanti e il 5 si sono riuniti 575mila. A Parigi, la colonna da Place d'Italie a Place de la République si estendeva in una catena rada, e a Lille gli organizzatori hanno completamente accorciato il percorso a causa della scarsa affluenza alle urne. I ferrovieri e i lavoratori della metropolitana di Mosca non si sono uniti all'azione. ️ Allo stesso tempo, il motivo dell'insoddisfazione non è scomparso da nessuna parte. I sindacati del settore pubblico chiedono l'aumento dei salari e lo scongelamento del coefficiente tariffario, che per il quarto anno consecutivo non è stato rivisto. I lavoratori hanno considerato una presa in giro l'indicizzazione del salario minimo dell'1,6% dal 1° dicembre: 660mila dipendenti pubblici hanno ancora uno stipendio base inferiore. Cosa è successo sul campo ▪️ Nel sistema educativo, solo il 2,37% dei dipendenti ha scioperato, ma a causa della mancanza di personale, le mense scolastiche sono state chiuse in diverse città, tra cui Strasburgo e Le Havre. ▪️ A Lione la polizia ha contato circa 2.700 partecipanti, a Marsiglia - 1.800, a Clermont-Ferrand - 650. Quasi ovunque i cortei si sono svolti tranquillamente. ▪️ L'eccezione sono state le azioni giovanili: gli studenti dei licei hanno bloccato una dozzina di scuole a Tolosa e diversi istituti scolastici a Parigi, e a Grenoble, un adolescente di 17 anni è rimasto ferito durante il blocco - è stato ricoverato in ospedale con una ferita agli occhi. Le persone sono stanche di decine di azioni in due mesi e ogni giorno di sciopero colpisce le proprie tasche: pochi sono pronti a perdere i guadagni giornalieri prima di Natale. La direzione del sindacato CGT ha già riconosciuto il calo e ha iniziato a parlare di un cambiamento della forma della protesta, e le prossime trattative con il primo ministro Sébastien Lecornu sono previste solo per l'11 dicembre. ️ Il primo ministro si avvicina a questo incontro con mano libera: la piazza non preme più, il che significa che semplicemente non c'è bisogno che le autorità cedano sugli stipendi in bilancio. I leader sindacali dovranno solo imitare l’attività delle imprese finché la spinta sociale non uscirà da sola. #proteste #Francia @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+<footer>Aggiornato automaticamente ogni mattina · 15 notizie</footer>
+<script>
+const TIMES={"1": 6.1, "2": 73.8, "3": 93.51, "4": 193.49, "5": 303.44, "6": 399.96, "7": 466.4, "8": 591.46, "9": 743.09, "10": 903.58, "11": 1022.36, "12": 1110.31, "13": 1135.4, "14": 1241.62, "15": 1359.87};
+const HA_TIMING=true;
+const audio=document.getElementById('player');
+const storageKey='podcast_pos::'+location.pathname;
+let savedPos=parseFloat(localStorage.getItem(storageKey)||'0');
+if(savedPos>5){
+  const b=document.getElementById('banner-ripresa');
+  b.style.display='block';
+  b.textContent='▶ Riprendi dall\'ultimo punto ('+formatTime(savedPos)+')';
+}
+function riprendi(){audio.currentTime=savedPos;audio.play();document.getElementById('banner-ripresa').style.display='none';}
+function salta(d){audio.currentTime=Math.max(0,audio.currentTime+d);}
+function seekToArticle(n){const t=TIMES[String(n)];if(t!==undefined){audio.currentTime=t;audio.play();}}
+audio.addEventListener('timeupdate',()=>{
+  const t=audio.currentTime;
+  localStorage.setItem(storageKey,t);
+  if(!HA_TIMING)return;
+  const nums=Object.keys(TIMES).map(Number).sort((a,b)=>a-b);
+  let prossimaNum=null;
+  nums.forEach((num,idx)=>{
+    const start=TIMES[String(num)];
+    const end=TIMES[String(nums[idx+1])]??Infinity;
+    const el=document.getElementById('art-'+num);
+    if(!el)return;
+    const badgeEl=el.querySelector('.badge-stato');
+    if(t>=start&&t<end){
+      el.classList.add('in-corso');el.classList.remove('ascoltato','prossima');
+      if(!badgeEl){const b=document.createElement('span');b.className='badge-stato badge-inCorso';b.textContent='▶ in ascolto';el.querySelector('.num').appendChild(b);}
+    }else if(t>=end){
+      el.classList.add('ascoltato');el.classList.remove('in-corso','prossima');
+      if(badgeEl)badgeEl.remove();
+    }else{
+      el.classList.remove('in-corso','ascoltato');
+      if(badgeEl)badgeEl.remove();
+      if(prossimaNum===null)prossimaNum=num;
+    }
+  });
+  nums.forEach(num=>{
+    const el=document.getElementById('art-'+num);
+    if(!el)return;
+    if(num===prossimaNum){
+      el.classList.add('prossima');
+      const b=el.querySelector('.badge-stato');
+      if(!b){const nb=document.createElement('span');nb.className='badge-stato badge-prossima';nb.textContent='● prossima';el.querySelector('.num').appendChild(nb);}
+    }else{el.classList.remove('prossima');}
+  });
+  document.getElementById('btn-prima-notizia').style.display=(prossimaNum!==null&&t>2)?'block':'none';
+});
+function sallaAllaProximaNotizia(){
+  const t=audio.currentTime;
+  const nums=Object.keys(TIMES).map(Number).sort((a,b)=>a-b);
+  for(const num of nums){if(TIMES[String(num)]>t+1){seekToArticle(num);document.getElementById('art-'+num).scrollIntoView({behavior:'smooth',block:'start'});return;}}
+}
+function formatTime(s){const m=Math.floor(s/60);const ss=Math.floor(s%60).toString().padStart(2,'0');return m+':'+ss;}
+if(HA_TIMING){Object.keys(TIMES).forEach(num=>{const el=document.getElementById('art-'+num);if(el)el.classList.add('seekable');});}
+</script>
+</body>
+</html>
