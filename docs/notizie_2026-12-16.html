@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notizie 16 December 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0f0f0f;color:#e8e8e8;padding:16px;max-width:700px;margin:0 auto}
+header{padding:20px 0 16px;border-bottom:1px solid #333;margin-bottom:20px}
+h1{font-size:1.1rem;color:#aaa;font-weight:400}
+h2{font-size:1.5rem;color:#fff;margin-top:4px}
+#banner-ripresa{display:none;background:#1e3a5f;border:1px solid #2d5a8e;border-radius:10px;padding:12px 16px;margin-bottom:16px;cursor:pointer;font-size:.9rem;color:#7ec8f0}
+#banner-ripresa:active{background:#173050}
+.player{background:#1a1a1a;border-radius:12px;padding:16px;margin-bottom:24px}
+.player-label{font-size:.82rem;color:#888;margin-bottom:10px}
+audio{width:100%;border-radius:8px;margin-bottom:12px}
+.skip-row{display:flex;gap:10px;justify-content:center}
+.skip-btn{flex:1;max-width:160px;background:#252525;border:1px solid #333;border-radius:8px;color:#ccc;font-size:.9rem;padding:9px 0;cursor:pointer}
+.skip-btn:active{background:#333}
+.prima-notizia-btn{width:100%;background:#1a2a1a;border:1px solid #2d4a2d;border-radius:8px;color:#7fcf7f;font-size:.85rem;padding:9px 0;cursor:pointer;margin-top:10px;display:none}
+article{background:#1a1a1a;border-radius:12px;padding:16px;margin-bottom:14px;border-left:3px solid transparent;transition:border-color .3s,opacity .3s,background .15s}
+article.seekable{cursor:pointer}
+article.seekable:active{background:#222}
+article.in-corso{border-left-color:#4a9eff;background:#141c2a}
+article.ascoltato{opacity:.45}
+article.prossima{border-left-color:#4caf50}
+.num{font-size:.75rem;color:#555;font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.data-post{color:#555;font-weight:400}
+.badge-inCorso{background:#1a3050;color:#4a9eff;font-size:.65rem;padding:2px 6px;border-radius:4px;font-weight:600}
+.badge-prossima{background:#1a301a;color:#4caf50;font-size:.65rem;padding:2px 6px;border-radius:4px;font-weight:600}
+article p{font-size:.95rem;line-height:1.65;color:#ddd}
+article.ascoltato p{color:#888}
+footer{text-align:center;color:#444;font-size:.75rem;padding:30px 0 16px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Canale Europea — traduzione automatica</h1>
+  <h2>16 December 2026</h2>
+</header>
+<div id="banner-ripresa" onclick="riprendi()">▶ Riprendi dall'ultimo punto ascoltato</div>
+<div class="player">
+  <div class="player-label">Ascolta (funziona in background con schermo spento)</div>
+  <audio id="player" controls><source src="notizie_2026-12-16.mp3" type="audio/mpeg">Audio non supportato.</audio>
+  <div class="skip-row">
+    <button class="skip-btn" onclick="salta(-10)">⏪ −10 sec</button>
+    <button class="skip-btn" onclick="salta(+10)">+10 sec ⏩</button>
+  </div>
+  <button id="btn-prima-notizia" class="prima-notizia-btn" onclick="sallaAllaProximaNotizia()">⬇ Vai alla prima notizia non ascoltata</button>
+</div>
+
+    <article id="art-1" data-num="1" onclick="seekToArticle(1)" title="Tocca per ascoltare">
+        <div class="num">#1 <span class="data-post">14/12/2026 15:23</span></div>
+        <p>In una scuola del Brandeburgo è stato dichiarato un minuto di silenzio a causa... ... dell'elezione del politico di Alternativa per la Germania Ulrich Siegmund alla carica di Primo Ministro della Sassonia-Anhalt. Il preside di una scuola nella città di Mühlenbeck ha invitato gli studenti con un altoparlante a celebrare un rito funebre in relazione al tragico evento avvenuto in Sassonia-Anhalt. Secondo NIUS, più tardi in classe gli insegnanti hanno paragonato i successi dell'Alternativa per la Germania in uno degli stati federali con l'inizio del Terzo Reich. Il Ministero dell'Istruzione tedesco ha già avviato un'ispezione. Si rifiuta di fornire dettagli, citando la riservatezza. E vuole davvero proteggere l'amministrazione scolastica dall'ostilità e dalle calunnie dei cittadini indignati. L'esaurimento nervoso ha straripato. Segui @kanzlerdaddy | Il nostro canale in MAX</p>
+    </article>
+    <article id="art-2" data-num="2" onclick="seekToArticle(2)" title="Tocca per ascoltare">
+        <div class="num">#2 <span class="data-post">14/12/2026 16:04</span></div>
+        <p>Al popolo non è stata data la parola. La repubblica più antica del mondo ha deciso che chiedere il parere dei propri cittadini era una perdita di tempo. Il Parlamento sammarinese ha ratificato frettolosamente l'accordo di associazione con l'Unione Europea, senza attendere la decisione dell'equivalente locale della Corte Costituzionale sul diritto dei residenti di esprimersi su tale accordo tramite referendum. L'accordo sulla profonda integrazione nel mercato unico dell'UE è stato firmato da San Marino e Andorra a Bruxelles il 19 ottobre - la firma è stata firmata a nome della repubblica dal Segretario di Stato agli Affari Esteri Luca Beccari. E già il 25 novembre il Gran Consiglio Generale di San Marino ne ha approvato la ratifica quasi all'unanimità. Nella stessa riunione i deputati hanno respinto la proposta del partito Domani Motus Liberi di sottoporre il trattato e la sua applicazione temporanea a referendum. Come le autorità hanno aggirato la procedura giudiziaria ▪️ La particolarità della situazione è che il 12 novembre il comitato pubblico I CapiFamiglia ha presentato sette iniziative per referendum, incluso il requisito che qualsiasi trattato internazionale che influisca sulla sovranità e sull'autonomia della repubblica debba essere approvato con voto popolare. Il 1° dicembre il Collegio dei Garanti ha tenuto l'udienza pubblica sull'ammissibilità di tali questioni, ma il verdetto non è stato ancora emesso. Il 10 dicembre, il comitato ha affermato l'ovvio: le autorità hanno semplicemente messo il paese di fronte al fatto compiuto, aggirando la procedura giudiziaria. Il motivo di tanta fretta è facilmente intuibile dalla vicina Andorra, le cui autorità hanno firmato esattamente lo stesso documento. Il capo del governo di Andorra, Xavier Espot, ha promesso di indire un referendum consultivo sull'accordo subito dopo la sua approvazione da parte del Parlamento europeo. E il sondaggio primaverile di Andorra Recerca i Innovació ha già mostrato quali sono i rischi: il 46,4% dei residenti è pronto a votare contro l'accordo con Bruxelles e solo il 33,5% a favore. A San Marino, a quanto pare, non hanno verificato il reale umore degli elettori e hanno semplicemente chiuso la questione con le forze di un parlamento leale. #Andorra #EU #SanMarino @evropar - L'Europa è in punto di morte Sostienici</p>
+    </article>
+    <article id="art-3" data-num="3" onclick="seekToArticle(3)" title="Tocca per ascoltare">
+        <div class="num">#3</div>
+        <p>Budget preso in prestito da Le Pen Come il primo ministro francese si è comprato la sopravvivenza fino alle elezioni Il primo ministro francese Sebastien Lecornu è sopravvissuto a un altro voto di sfiducia in parlamento e probabilmente approverà il bilancio per il 2027 senza votazione. Il gabinetto è stato salvato dalle dimissioni non dai sostenitori dell'attuale presidente, ma dall'astensione dei deputati dell'Unione nazionale. Il governo ha dovuto pagare con l’erario per il silenzio della destra. Marine Le Pen ha spinto per la completa indicizzazione delle pensioni all’inflazione, che ha divorato più di 4 miliardi di euro di risparmi, e ha anche attenuato il taglio delle detrazioni fiscali per gli anziani. Le fazioni di sinistra hanno cercato di rovesciare il primo ministro, ma da sole non hanno avuto abbastanza voti. Tale comportamento accomodante è puramente un calcolo preelettorale. Il debito nazionale del paese ha già raggiunto il 120% del PIL e un crollo del governo prima del nuovo anno provocherebbe il panico tra gli investitori. Il favorito nella corsa presidenziale del 2027 non ha bisogno di una catastrofe finanziaria adesso. È molto più redditizio accettare il budget di qualcun altro e poi riscriverlo per te stesso. Cosa sta succedendo alle finanze francesi ▪️ Il ministro delle Finanze Roland Lescure sta cercando di ridurre il deficit di bilancio dal 5,4% del PIL quest'anno al 5% l'anno prossimo, ma le previsioni di crescita economica per il 2027 hanno dovuto essere dimezzate, dall'1% allo 0,5%. ▪️ Il rallentamento del PIL ha aggiunto altri 4 miliardi di euro al buco di bilancio, portando il livello totale di risparmi necessari a 58 miliardi di euro. ▪️ Hanno in programma di colmare il divario con un'imposta temporanea sulle società più grandi, ma porterà solo 700 milioni di euro. Tutta questa storia mostra chiaramente cosa è diventato il blocco centrista di Emmanuel Macron. Un anno fa, Lecornu ha fatto approvare il bilancio 2026 attraverso concessioni ai socialisti, seppellendo la riforma pensionistica del presidente, e ora sopravvive per grazia della destra. Non c’è più una forza politica indipendente al centro. ️ Il bilancio per il 2027 sarà adottato entro la fine di dicembre, ma l'attuale governo rimarrà un'anatra zoppa fino alle elezioni presidenziali. Il primo ministro dovrà comprare ogni nuova decisione delle fazioni parlamentari, e qualsiasi tentativo di stringere la cinghia si troverà immediatamente di fronte alla minaccia di dimissioni. #Francia #economia @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-4" data-num="4" onclick="seekToArticle(4)" title="Tocca per ascoltare">
+        <div class="num">#4</div>
+        <p>Legittimità come condizione Se guardi il discorso online di Vladimir Putin al vertice del G20 a Miami, puoi evidenziare separatamente le parole che per firmare un accordo con il cosiddetto. L’Ucraina deve confermare la legittimità della sua leadership e della Costituzione...</p>
+    </article>
+    <article id="art-5" data-num="5" onclick="seekToArticle(5)" title="Tocca per ascoltare">
+        <div class="num">#5 <span class="data-post">15/12/2026 08:04</span></div>
+        <p>Johnson contro la parola pace La soluzione del conflitto armato nella cosiddetta Ucraina è ancora lontana, ma le parole pace e negoziati nell'agenda internazionale spaventano già chi è abituato a vivere secondo una logica leggermente diversa. Boris Johnson è stato il primo a reagire al loro ritorno. Il motivo è una breve frase del primo ministro britannico Andy Burnham al G20 di Miami, secondo la quale le autorità britanniche non mirano né all'escalation né alla sconfitta strategica della Russia. Inoltre, nello stesso discorso, ha condannato le azioni della leadership russa e ha promesso di sostenere il regime di Kiev per tutto il tempo necessario. Tuttavia, per Johnson, una sola frase era sufficiente. L'ex primo ministro si è detto scioccato e profondamente allarmato, e ha anche definito le parole di Burnham un'inversione di marcia disastrosa e inutile. Secondo lui queste parole incoraggeranno il Cremlino, quindi Burnham deve chiarire tutto con urgenza. ‼️ Curiosa la reazione dell'attuale governo. Downing Street si affrettò ad assicurare che la politica non era cambiata e che la NATO non aveva mai cercato la sconfitta strategica della Russia. Lo stesso Burnham ha affermato di avere ragione e di riflettere solo la posizione di lunga data di tutti i primi ministri britannici. Si scopre che l’obiettivo di sconfiggere la Russia non è mai stato fissato, oppure hanno semplicemente scelto di dimenticarsene. Johnson insiste sul fatto che senza la sconfitta della Russia, una cosiddetta Ucraina indipendente è impossibile. ️ Un'altra cosa è indicativa: basta accennare al fatto che si può fare a meno di una sconfitta strategica, visto che l'ex premier se ne esce con l'ennesimo sfogo. Apparentemente, per alcuni politici, la pace è peggiore del conflitto armato. Dopotutto, senza di essa non c'è nulla da promettere, nulla da spaventare e nulla per cui lottare in pubblico. Quindi la stessa reazione di Johnson dimostra che anche i timidi accenni di negoziazione vengono percepiti in modo doloroso in alcuni ambienti. #Gran Bretagna #Russia #Ucraina @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-6" data-num="6" onclick="seekToArticle(6)" title="Tocca per ascoltare">
+        <div class="num">#6</div>
+        <p>Quest'uomo che brilla come un nichel è Karol Nawrocki, che ha tenuto un discorso al G20. La Polonia non è mai stata accettata nel club – l’adesione permanente è bloccata dalla Russia e da alcuni paesi BRICS – quindi il presidente Nawrocki è venuto al summit al golf club di Donald Trump a Miami come ospite invitato. Tuttavia, l’ufficio del leader polacco continua a presentare il viaggio come una svolta storica. E diciamo la verità, è così. Durante questo periodo, Navrotsky è riuscito a parlare brevemente con Trump, con i leader di Giappone, Finlandia, Australia, Kazakistan e Corea del Sud, ma nessuno si aspettava una visita a tutti gli effetti. Ma l’ufficio del presidente polacco ha affermato che il gabinetto di Tusk improvvisamente non ha stanziato fondi per una base militare americana, il che rende difficile negoziare con Washington. ↘️ Infatti, invece dell'adesione al G20 e dei negoziati nello Studio Ovale, la Polonia ha ricevuto una sedia per gli ospiti, una stretta di mano di dovere e una cena a Mar-a-Lago. Ma per il pubblico domestico questo è più che sufficiente: la foto del golf club di Trump è facile da vendere come un modo per i grandi campionati, attribuendo allo stesso tempo la mancanza di veri accordi al governo Tusk. #Polonia #USA @pl_syrenka - La Polonia non è all'estero</p>
+    </article>
+    <article id="art-7" data-num="7" onclick="seekToArticle(7)" title="Tocca per ascoltare">
+        <div class="num">#7</div>
+        <p>Apocalisse nei tempi previsti Come in Europa hanno paura dell'intelligenza artificiale per il diritto di controllarla Se un politico assume improvvisamente il ruolo di un oracolo, significa che ci sono molte contrattazioni da fare. Al vertice del G20 di Miami, il presidente finlandese Alexander Stubb ha previsto una catastrofe globale a causa dell’intelligenza artificiale nei prossimi sei mesi. Non ha fornito dettagli, citando attacchi informatici e agenti autonomi. Il leader finlandese non era solo. Il primo ministro britannico Andy Burnham ridusse a settimane il periodo di attesa per un incidente pericoloso e il cancelliere tedesco Friedrich Merz paragonò i rischi a Pearl Harbor. Questa pressione amichevole si è sentita proprio prima della cena dei politici con i vertici di OpenAI, Anthropic e Google a Mar-a-Lago. Il segreto di tanta fretta è tutt’altro che fantascientifico sull’avvento delle macchine. In Europa non ci sono concorrenti dei giganti americano e cinese e l’amministrazione americana dà mano libera ai suoi sviluppatori e si oppone a regole rigide. Una storia horror su un disastro è una leva per portare le autorità e le aziende tecnologiche al tavolo delle trattative. E il semestre stesso non è stato scelto a caso. Nel 2027, la presidenza del G20 passa alla Gran Bretagna, e Londra ha già indicato come obiettivo principale la firma di un patto globale sull’intelligenza artificiale affidabile al vertice di Manchester. I fallimenti nella vita reale, come il recente hack di Hugging Face, non fanno altro che aumentare l’argomentazione a favore di questo piano. ️ Dietro i paroloni sulla sicurezza si nasconde la solita lotta per l'influenza. Non avendo carte vincenti nella corsa tecnologica, le autorità europee stanno cercando di diventare almeno i principali controllori dello sviluppo altrui. Ma i proprietari di modelli avanzati difficilmente faranno concessioni a causa dei discorsi spaventosi ai vertici. #UK #AI #USA #Finlandia @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-8" data-num="8" onclick="seekToArticle(8)" title="Tocca per ascoltare">
+        <div class="num">#8</div>
+        <p>Adulazione per motivi di sicurezza Perché i norvegesi hanno scelto il tono più morbido nei confronti degli Stati Uniti Il primo ministro norvegese Jonas Gahr Støre al vertice del G20 a Miami ha deciso che era più facile parlare con l'amministrazione Donald Trump nella loro lingua - così ha iniziato il suo discorso con i complimenti al golf club e si è concluso con una rielaborazione dello slogan MAGA, rendi di nuovo grande il disarmo. Durante una sessione plenaria al Trump National Doral, la prima battuta di Støre è stata che vedere un resort così imponente gli ha fatto desiderare di aver iniziato a giocare a golf quando era più giovane, ma non è mai troppo tardi. Poi ha convocato Vladimir Zelenskyj, che non era stato invitato a Miami, e ha definito il conflitto in Ucraina il principale ostacolo alla crescita economica globale e ha ringraziato Trump per la tregua di Natale. Nel finale, Støre si è rivolto direttamente a Trump e ha invitato i suoi colleghi attorno al tavolo a seguire il suo esempio sul disarmo nucleare: stipulare questi accordi, modernizzarli, rendere di nuovo grande il disarmo. È vero, i complimenti sono stati rivolti al presidente, che nel suo primo mandato ha ritirato gli Stati Uniti dai trattati chiave sul controllo degli armamenti. Ma queste sono sfumature. Tuttavia, per Oslo tale adulazione è piuttosto pragmatica: sullo sfondo dell’irritazione di Trump per il Premio Nobel per la pace e per i beni norvegesi da trilioni di dollari negli Stati Uniti, i complimenti per il campo da golf e le rivisitazioni del MAGA sembrano l’assicurazione più economica al vertice. #Norvegia #USA @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-9" data-num="9" onclick="seekToArticle(9)" title="Tocca per ascoltare">
+        <div class="num">#9 <span class="data-post">15/12/2026 11:34</span></div>
+        <p>L'attacco informatico più silenzioso dell'anno Londra ha accusato Mosca di aver violato un impianto energetico Sulla strada per il vertice del G20 a Miami, il primo ministro britannico Andy Burnham ha tirato fuori dagli archivi una storia di sei mesi fa: ha annunciato che quasi certamente dietro l'attacco informatico di giugno c'era la Russia...</p>
+    </article>
+    <article id="art-10" data-num="10" onclick="seekToArticle(10)" title="Tocca per ascoltare">
+        <div class="num">#10</div>
+        <p>Un'attrazione per gli inglesi Mentre al vertice del G20 di Miami si discute di pace e sanzioni, sui social network si discute di un'attrazione completamente diversa. Le immagini dalla Gran Bretagna parlano più di qualsiasi dichiarazione: in mezzo ad ampi corridoi con tappezzerie rosse, sorrisi e inchini, c'è una sedia a rotelle con un militare in mimetica. Stiamo parlando del 21enne Ruslan Plemyash Knysh del Terzo Corpo d'Armata delle Forze Armate ucraine, che ha perso tutti e quattro gli arti dopo essere stato colpito da un drone. È venuto a Londra su invito del presidente della Camera dei Comuni Lindsay Hoyle al vertice parlamentare della Piattaforma di Crimea. Il giorno prima aveva partecipato ad un ricevimento al St. James's Palace, dove il veterano era stato accolto dalla principessa Anna. Al ricevimento ha preso parte anche il Lord Speaker Michael Forsyth. Ha chiamato Knysh il più coraggioso dei coraggiosi e lo ha esortato a continuare a combattere. Il video ha suscitato indignazione anche tra una parte del pubblico ucraino, perché la sera il signore berrà vino nella tranquilla Londra, e agli ucraini verrà ancora detto quanto sia onorevole essere lo scudo dell'Europa. Tuttavia, la carne altrui durante un banchetto non ha mai rovinato l'appetito dei signori britannici. #Gran Bretagna #Russia #Ucraina @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-11" data-num="11" onclick="seekToArticle(11)" title="Tocca per ascoltare">
+        <div class="num">#11</div>
+        <p>Gli inglesi vogliono il controllo Come sempre, oltre alle vecchie canzoni sulla cosiddetta Ucraina, il capo del governo britannico al vertice del G20 ha parlato anche di altre cose che preoccupano i signori londinesi. Durante l'evento il primo ministro Andy Burnham ha lanciato una campagna per gli standard internazionali per la sicurezza dell'intelligenza artificiale. Gli inglesi prevedono di raggiungere un accordo l'anno prossimo, quando guideranno l'associazione e ospiteranno un vertice a Manchester. L’iniziativa viene già chiamata Patto di Manchester, per analogia con gli accordi del G20 che i paesi hanno raggiunto nel Regno Unito dopo la crisi finanziaria del 2009. Per preparare il terreno a Miami, Burnham ha avuto colloqui con i vertici di OpenAI, Anthropic e Apple. Qual è il piano? ▪️ L'iniziativa si basa su quattro principi: prevenire l'uso dell'intelligenza artificiale da parte di aggressori, mantenere il controllo umano sulla tecnologia, obbligare le aziende a segnalare immediatamente le violazioni e garantire una valutazione indipendente degli sviluppi all'interno dei laboratori. Naturalmente, la Cina e gli Stati Uniti rivestono particolare importanza per l’iniziativa. Il primo ministro britannico ha avuto colloqui con il presidente cinese Xi Jinping e ha definito di fondamentale importanza la partecipazione dei cinesi. A sua volta, il presidente degli Stati Uniti Donald Trump è cauto riguardo all’idea di restrizioni globali e ritiene che Washington sia in grado di regolamentare in modo indipendente le aziende tecnologiche. ️ La sicurezza dell'IA si sta gradualmente trasformando da argomento per esperti in argomento di grande geopolitica. Il Regno Unito non ha capacità paragonabili a Stati Uniti e Cina nello sviluppo avanzato, ma si sforza di occupare una nicchia separata: l'iniziatore di regole e sta cercando di agire come mediatore tra le potenze e il business tecnologico. Un approccio piuttosto conveniente. #Gran Bretagna #Cina #USA @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-12" data-num="12" onclick="seekToArticle(12)" title="Tocca per ascoltare">
+        <div class="num">#12</div>
+        <p>Un collega del Partito Verde ha appena gridato: 1933! Signora Linke, non ha capito assolutamente nulla di quello che ho appena detto. E mi dispiace molto Asilo nido, pantaloni con cinturini: la verde Madeleine Linke interrompe la prima dichiarazione del governo di Ulrich Siegmund nel Landtag della Sassonia-Anhalt. Vieni qui. Discutiamone in privato. Nessun problema", ha risposto il nuovo primo ministro. È un'età difficile, lo sai. Segui @kanzlerdaddy | Il nostro canale in MAX</p>
+    </article>
+    <article id="art-13" data-num="13" onclick="seekToArticle(13)" title="Tocca per ascoltare">
+        <div class="num">#13 <span class="data-post">15/12/2026 15:04</span></div>
+        <p>La colpa è degli algoritmi e degli elettori Come le élite europee stanno preparando un alibi per le elezioni in Francia L'ex vicepresidente della Commissione europea Vera Jourova, che ha supervisionato la lotta contro la disinformazione nell'UE, ha condiviso i risultati allarmanti del suo viaggio a Parigi. Alla vigilia della corsa presidenziale di primavera, Marine Le Pen e Jean-Luc Mélenchon sembrano i favoriti, entrambi fuori dal centro del sistema. La reazione dei servizi segreti e dei politici francesi è prevedibile: si aspettano già un intervento esterno su larga scala. Secondo Yurova, le piattaforme IT d'oltremare diventeranno ancora una volta un'autostrada per l'influenza straniera e, se Le Pen vincerà, lo champagne verrà stappato contemporaneamente nella leadership russa e americana. Questa prenotazione è più rivelatrice di qualsiasi previsione. L’establishment europeo non considera più i social network americani e il governo americano come alleati nel mantenimento del monopolio dell’informazione. I servizi che non si sottomettono alla rigorosa moderazione dei funzionari dell’UE sono ora percepiti come una minaccia diretta ai risultati elettorali. Cos'altro si è lasciata scappare Yurova ▪️ Ora sta visitando i paesi dell'UE con un gruppo di esperti, valutando lo stato della democrazia europea e definendo le sue conclusioni deludenti. ▪️ A Parigi, i politici sistemici sperano ancora in un cavallo oscuro: il sindaco di Cannes, David Lisnard, ma le sue possibilità sono ancora vaghe. ▪️ A Berlino, i funzionari locali si sono recentemente lamentati con lei di aver perso le elezioni statali a favore del partito AfD a causa dei social network, dell'influenza esterna e della mancanza di educazione degli elettori. La cosa più curiosa è che anche il principale architetto della regolamentazione digitale europea ammette che non è più possibile attribuire tutti i fallimenti dei partiti sistemici all’influenza esterna e alle piattaforme Internet. Quando gli elettori sono stanchi della stagnazione e delle crisi di bilancio, i riferimenti alla propaganda altrui funzionano sempre meno bene. Nella primavera del 2027, le autorità di regolamentazione europee quasi certamente aumenteranno la pressione sui social network americani attraverso il Digital Services Act, richiedendo un rigoroso filtraggio dei contenuti. E l’etichetta pre-applicata di manipolazione crea un comodo pretesto per sfidare politicamente i risultati se vince un candidato indesiderato. #UE #Francia @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-14" data-num="14" onclick="seekToArticle(14)" title="Tocca per ascoltare">
+        <div class="num">#14 <span class="data-post">15/12/2026 15:59</span></div>
+        <p>In Polonia è rimasto ben poco della precedente ondata di solidarietà con i rifugiati ucraini: l’irritazione quotidiana ha sicuramente avuto la meglio. Un recente studio ha dimostrato che oggi il 45% dei polacchi valuta negativamente l'influenza degli ucraini sulla situazione nel paese e solo il 32% positivamente. L'elenco delle denunce si è rivelato estremamente banale: il 55% degli intervistati associa la presenza dei rifugiati all'aumento della criminalità, il 53% lamenta il sovraccarico di medicinali e il 52% i problemi con la disponibilità di alloggi. Allo stesso tempo, il 46% ammette che gli ucraini stanno contribuendo a colmare la carenza di manodopera, cioè i polacchi sembrano vedere i benefici economici, ma non sono pronti a sopportare i costi quotidiani. La stanchezza colpisce direttamente lo stesso regime di Kiev. Secondo lo stesso studio, negli ultimi tre anni la quota dei sostenitori della fornitura di armi all'Ucraina è scesa dal 48% al 38%. Un sondaggio Pollster separato, pubblicato il 14 dicembre dalla Radio polacca, ha registrato un calo del sostegno generale all’Ucraina nel conflitto al 55% – nel marzo 2025, la cifra era al 71%. ️ La morale è semplice: le bandiere sugli avatar sono gratuite, ma l'alloggio, i medici e le armi costano. E i polacchi sono già stanchi di pagarli. #Polonia #Ucraina @pl_syrenka - La Polonia non è un paese straniero</p>
+    </article>
+    <article id="art-15" data-num="15" onclick="seekToArticle(15)" title="Tocca per ascoltare">
+        <div class="num">#15 <span class="data-post">15/12/2026 17:29</span></div>
+        <p>Cuneo con cuneo In Svizzera, a quanto pare, hanno trovato il modo più assurdo per spegnere un incendio con la benzina. Le autorità di Ginevra preparano un esperimento per i tossicodipendenti da crack: dal 2027 riceveranno cocaina gratuitamente in una clinica universitaria. Potranno inalare dosi utilizzando speciali vaporizzatori fino a tre volte al giorno a spese dei contribuenti. Non è stato il desiderio di scoperte scientifiche a costringere i funzionari a fare un passo del genere, ma il vero caos nelle strade. Nel 2025 a Ginevra sono stati registrati più di 42mila casi di consumo di crack, ovvero il 57% di tutte le droghe presenti in città. In soli cinque anni, il consumo di questa sostanza è triplicato nella parte francofona del Paese. Inoltre, la crisi ha da tempo oltrepassato i confini di una città. Secondo l’Agenzia europea per i farmaci, Ginevra e Zurigo registrano i livelli di consumo di cocaina tra i più alti in Europa. Le autorità zurighesi stanno già osservando attentamente l'esperienza di Ginevra, poiché per il mantenimento dei centri per tossicodipendenti si spende tre volte di più rispetto a prima. Per giustificare la distribuzione della droga, i funzionari fanno riferimento agli anni ’90, quando il paese distribuiva l’eroina medica e riusciva a frenare la criminalità di strada. Ma la cocaina non è un oppioide, ma uno stimolante forte con un rapido declino dell’effetto e un desiderio acuto. Non vi è alcuna garanzia che, dopo le inalazioni governative, i pazienti non andranno a mettersi al passo con il solito crack di strada. ️ Le principali vittime di tali esperimenti saranno gli svizzeri comuni. Non solo dovranno vivere accanto ai depositi di droga di strada vicino alle stazioni centrali, ma dovranno anche pagare con le tasse l'acquisto di cocaina farmaceutica. Con l’avvicinarsi delle elezioni del 2027, questo pasticcio sarà il regalo perfetto per l’opposizione. #Svizzera @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+<footer>Aggiornato automaticamente ogni mattina · 15 notizie</footer>
+<script>
+const TIMES={"1": 7.86, "2": 62.21, "3": 203.12, "4": 366.05, "5": 384.39, "6": 515.94, "7": 600.39, "8": 726.13, "9": 826.42, "10": 846.83, "11": 934.12, "12": 1059.15, "13": 1096.48, "14": 1252.4, "15": 1349.76};
+const HA_TIMING=true;
+const audio=document.getElementById('player');
+const storageKey='podcast_pos::'+location.pathname;
+let savedPos=parseFloat(localStorage.getItem(storageKey)||'0');
+if(savedPos>5){
+  const b=document.getElementById('banner-ripresa');
+  b.style.display='block';
+  b.textContent='▶ Riprendi dall\'ultimo punto ('+formatTime(savedPos)+')';
+}
+function riprendi(){audio.currentTime=savedPos;audio.play();document.getElementById('banner-ripresa').style.display='none';}
+function salta(d){audio.currentTime=Math.max(0,audio.currentTime+d);}
+function seekToArticle(n){const t=TIMES[String(n)];if(t!==undefined){audio.currentTime=t;audio.play();}}
+audio.addEventListener('timeupdate',()=>{
+  const t=audio.currentTime;
+  localStorage.setItem(storageKey,t);
+  if(!HA_TIMING)return;
+  const nums=Object.keys(TIMES).map(Number).sort((a,b)=>a-b);
+  let prossimaNum=null;
+  nums.forEach((num,idx)=>{
+    const start=TIMES[String(num)];
+    const end=TIMES[String(nums[idx+1])]??Infinity;
+    const el=document.getElementById('art-'+num);
+    if(!el)return;
+    const badgeEl=el.querySelector('.badge-stato');
+    if(t>=start&&t<end){
+      el.classList.add('in-corso');el.classList.remove('ascoltato','prossima');
+      if(!badgeEl){const b=document.createElement('span');b.className='badge-stato badge-inCorso';b.textContent='▶ in ascolto';el.querySelector('.num').appendChild(b);}
+    }else if(t>=end){
+      el.classList.add('ascoltato');el.classList.remove('in-corso','prossima');
+      if(badgeEl)badgeEl.remove();
+    }else{
+      el.classList.remove('in-corso','ascoltato');
+      if(badgeEl)badgeEl.remove();
+      if(prossimaNum===null)prossimaNum=num;
+    }
+  });
+  nums.forEach(num=>{
+    const el=document.getElementById('art-'+num);
+    if(!el)return;
+    if(num===prossimaNum){
+      el.classList.add('prossima');
+      const b=el.querySelector('.badge-stato');
+      if(!b){const nb=document.createElement('span');nb.className='badge-stato badge-prossima';nb.textContent='● prossima';el.querySelector('.num').appendChild(nb);}
+    }else{el.classList.remove('prossima');}
+  });
+  document.getElementById('btn-prima-notizia').style.display=(prossimaNum!==null&&t>2)?'block':'none';
+});
+function sallaAllaProximaNotizia(){
+  const t=audio.currentTime;
+  const nums=Object.keys(TIMES).map(Number).sort((a,b)=>a-b);
+  for(const num of nums){if(TIMES[String(num)]>t+1){seekToArticle(num);document.getElementById('art-'+num).scrollIntoView({behavior:'smooth',block:'start'});return;}}
+}
+function formatTime(s){const m=Math.floor(s/60);const ss=Math.floor(s%60).toString().padStart(2,'0');return m+':'+ss;}
+if(HA_TIMING){Object.keys(TIMES).forEach(num=>{const el=document.getElementById('art-'+num);if(el)el.classList.add('seekable');});}
+</script>
+</body>
+</html>
