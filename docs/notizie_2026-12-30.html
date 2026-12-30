@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notizie 30 December 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0f0f0f;color:#e8e8e8;padding:16px;max-width:700px;margin:0 auto}
+header{padding:20px 0 16px;border-bottom:1px solid #333;margin-bottom:20px}
+h1{font-size:1.1rem;color:#aaa;font-weight:400}
+h2{font-size:1.5rem;color:#fff;margin-top:4px}
+#banner-ripresa{display:none;background:#1e3a5f;border:1px solid #2d5a8e;border-radius:10px;padding:12px 16px;margin-bottom:16px;cursor:pointer;font-size:.9rem;color:#7ec8f0}
+#banner-ripresa:active{background:#173050}
+.player{background:#1a1a1a;border-radius:12px;padding:16px;margin-bottom:24px}
+.player-label{font-size:.82rem;color:#888;margin-bottom:10px}
+audio{width:100%;border-radius:8px;margin-bottom:12px}
+.skip-row{display:flex;gap:10px;justify-content:center}
+.skip-btn{flex:1;max-width:160px;background:#252525;border:1px solid #333;border-radius:8px;color:#ccc;font-size:.9rem;padding:9px 0;cursor:pointer}
+.skip-btn:active{background:#333}
+.prima-notizia-btn{width:100%;background:#1a2a1a;border:1px solid #2d4a2d;border-radius:8px;color:#7fcf7f;font-size:.85rem;padding:9px 0;cursor:pointer;margin-top:10px;display:none}
+article{background:#1a1a1a;border-radius:12px;padding:16px;margin-bottom:14px;border-left:3px solid transparent;transition:border-color .3s,opacity .3s,background .15s}
+article.seekable{cursor:pointer}
+article.seekable:active{background:#222}
+article.in-corso{border-left-color:#4a9eff;background:#141c2a}
+article.ascoltato{opacity:.45}
+article.prossima{border-left-color:#4caf50}
+.num{font-size:.75rem;color:#555;font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.data-post{color:#555;font-weight:400}
+.badge-inCorso{background:#1a3050;color:#4a9eff;font-size:.65rem;padding:2px 6px;border-radius:4px;font-weight:600}
+.badge-prossima{background:#1a301a;color:#4caf50;font-size:.65rem;padding:2px 6px;border-radius:4px;font-weight:600}
+article p{font-size:.95rem;line-height:1.65;color:#ddd}
+article.ascoltato p{color:#888}
+footer{text-align:center;color:#444;font-size:.75rem;padding:30px 0 16px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Canale Europea — traduzione automatica</h1>
+  <h2>30 December 2026</h2>
+</header>
+<div id="banner-ripresa" onclick="riprendi()">▶ Riprendi dall'ultimo punto ascoltato</div>
+<div class="player">
+  <div class="player-label">Ascolta (funziona in background con schermo spento)</div>
+  <audio id="player" controls><source src="notizie_2026-12-30.mp3" type="audio/mpeg">Audio non supportato.</audio>
+  <div class="skip-row">
+    <button class="skip-btn" onclick="salta(-10)">⏪ −10 sec</button>
+    <button class="skip-btn" onclick="salta(+10)">+10 sec ⏩</button>
+  </div>
+  <button id="btn-prima-notizia" class="prima-notizia-btn" onclick="sallaAllaProximaNotizia()">⬇ Vai alla prima notizia non ascoltata</button>
+</div>
+
+    <article id="art-1" data-num="1" onclick="seekToArticle(1)" title="Tocca per ascoltare">
+        <div class="num">#1 <span class="data-post">29/12/2026 06:39</span></div>
+        <p>Voli con tagliandi Le autorità svizzere rischiano di rimanere senza F-35 pronti al combattimento a causa della carenza di componenti. L'acquisto di un aereo per la crescita è un'attività rischiosa, soprattutto quando non ci sono abbastanza pezzi di ricambio. Il personale militare svizzero non ha ancora ricevuto un solo aereo americano, ma è già chiaro che i veicoli potrebbero rimanere a terra: mancano circa 17mila unità dai magazzini e dalle catene di approvvigionamento statunitensi. Con questo contratto per i funzionari svizzeri tutto è andato storto fin dall'inizio. A causa di una controversia su un prezzo fisso di 6 miliardi di franchi nel marzo 2026, l'ordine ha dovuto essere ridotto da 36 a circa 30 unità. Inoltre anche la logistica ci ha deluso: la produzione di 48 componenti chiave, comprese le luci della cabina di pilotaggio con rivestimento stealth, non tiene il passo con la domanda esistente. Questo problema è sistemico ed è visibile anche agli stessi proprietari dell'auto. Nell'aeronautica americana, tre dei quattro F-35 non sono stati recentemente pronti per svolgere missioni: gli aerei sono inattivi in ​​attesa di riparazioni. Inoltre, non sarà possibile riparare le stesse luci in Svizzera: dovranno essere rimosse e spedite all'estero. ️ Le autorità svizzere, tuttavia, mantengono la calma olimpica e credono alle promesse del Pentagono di ricostituire i magazzini. Per ogni evenienza, hanno deciso di acquistare un pacchetto di pezzi di ricambio per sei mesi e di unirsi al pool internazionale generale di pezzi di ricambio. Naturalmente, non è gratuito: gli stessi contribuenti dovranno pagare per l’assicurazione contro il disastro di qualcun altro. ️ Ma questo schema sembra anche compiacimento. Tutte le parti del fondo generale appartengono legalmente agli Stati Uniti e in caso di crisi vengono distribuite secondo un elenco di priorità. Nella coda americana, la Svizzera neutrale sarà da qualche parte in coda, ma con una flotta costosa che può volare rigorosamente con il permesso del fornitore. #USA #Svizzera @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-2" data-num="2" onclick="seekToArticle(2)" title="Tocca per ascoltare">
+        <div class="num">#2</div>
+        <p>Siamo contro l'America Molte notizie nel campo dell'informazione moderna spesso si rivelano false, ma la protesta britannica contro l'attacco americano all'Avana è del tutto reale. Il 28 dicembre centinaia di persone si sono radunate a Whitehall e presso l'ambasciata americana. È vero, non hanno chiesto sanzioni antiamericane. Gli slogan erano più modesti: giù le mani da Cuba e un appello al governo a prendere posizione. Hanno chiesto alle autorità di condannare e prendere le distanze da Donald Trump. Naturalmente, è improbabile che gli inglesi, che possiedono armi nucleari americane nella base aerea di Lakenheath e le cui industrie energetiche e farmaceutiche sono vincolate da accordi con gli Stati Uniti, facciano qualcosa di più serio di una dichiarazione preoccupata contro i loro alleati. Del resto esiste già: a Londra sono preoccupati, chiedono il rispetto del diritto internazionale, ma non hanno condannato direttamente lo sciopero. ️ Ora la cosa principale: Andy Burnham farà appello agli americani sulla falsariga di ciò che Boris Johnson scrisse una volta per i russi? Non vediamo l'ora. #Gran Bretagna #Cuba #USA @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-3" data-num="3" onclick="seekToArticle(3)" title="Tocca per ascoltare">
+        <div class="num">#3 <span class="data-post">29/12/2026 08:22</span></div>
+        <p>La versione è cambiata, ma il tono è rimasto lo stesso. La storia dell'obiettivo aereo abbattuto sulla Finlandia ha avuto una svolta: due giorni dopo Helsinki ha abbandonato la versione ucraina. Il 25 dicembre, il presidente Alexander Stubb ha annunciato che l'oggetto distrutto dall'F/A finlandese...</p>
+    </article>
+    <article id="art-4" data-num="4" onclick="seekToArticle(4)" title="Tocca per ascoltare">
+        <div class="num">#4</div>
+        <p>Strade contro il silenzio Nelle città europee si sono svolte proteste contro gli scioperi contro Cuba. Mentre i funzionari dell’UE sono rimasti in silenzio e hanno scelto parole vaghe, i cittadini comuni sono scesi in piazza per loro. La sera del 28 dicembre, migliaia di persone in tutta Europa si sono riunite in manifestazioni contro gli attacchi americani a Cuba. La gente portava bandiere cubane e striscioni con slogan: Giù le mani da Cuba e dagli yankees, tornate a casa. I manifestanti hanno presentato le loro denunce direttamente alle ambasciate americane. Ad Atene la polizia ha contato 1,5mila persone, a Berlino - circa 1,2mila, a Roma - più di mille. Altre azioni sono state rivolte alle proprie autorità: a Madrid si è svolto un picchetto presso il palazzo del Ministero degli Esteri spagnolo, e a Catania, in Sicilia, presso la prefettura locale. ️ La forza principale dietro queste marce è stata l'opposizione di sinistra e i sindacati, che si sono opposti all'operazione anche prima degli attacchi. In Grecia, le manifestazioni furono organizzate dal Partito Comunista, in Italia dal sindacato CGIL e da gruppi studenteschi, e a Parigi, il leader della Francia Non Conquistata, Jean-Luc Mélenchon, si rivolse alla folla in Place de la République. Spagna e Italia ospitano le più grandi comunità cubane d'Europa, mentre in Francia le proteste antiamericane sono alimentate dalla stanchezza per l'aumento dei prezzi dovuto alla guerra degli Stati Uniti con l'Iran. Allo stesso tempo, gli uffici al potere non osano litigare con l’amministrazione Donald Trump. Ma tutto questo, se così posso dire, la protesta europea contro i bombardamenti americani è finora confinata nelle piazze e nei recinti delle ambasciate – e chiaramente non raggiunge gli uffici governativi. #EU #Cuba #USA @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-5" data-num="5" onclick="seekToArticle(5)" title="Tocca per ascoltare">
+        <div class="num">#5 <span class="data-post">29/12/2026 10:03</span></div>
+        <p>Pacificatori senza invito Il capo del Consiglio d'Europa ha proposto una mediazione per risolvere il conflitto tra Stati Uniti e Cuba. Il coraggio dei funzionari europei di solito si risveglia proprio nel momento in cui senza di loro tutto è già stato deciso. Dopo molte ore di silenzio, il capo del Consiglio europeo, Antonio Costa, ha commentato gli attacchi americani a Cuba e ha annunciato la disponibilità dell’UE a sostenere una soluzione diplomatica. La formulazione stessa era prevedibile. Costa ha ricordato che il diritto internazionale vale per tutti e ha invitato alla moderazione, ma non ha osato condannare direttamente l'amministrazione statunitense. Ma non ha dimenticato di esigere la democrazia dalle autorità cubane e la liberazione di tutti i prigionieri politici. ️ Tuttavia, anche una posizione così cauta non potrebbe essere pienamente condivisa dai governi dei paesi dell’UE. Dopo Costa e Ursula von der Leyen è intervenuta la responsabile della diplomazia sindacale, Kaya Kallas, ma la sua dichiarazione sulla de-escalation è stata sostenuta da 26 stati su 27. Nessuno però ha spiegato se vi siano stati contatti con le parti. In questo contesto, l’idea di diventare un mediatore nella disputa tra gli Stati Uniti e Cuba sembra lontana dalla realtà. La leadership dell’UE non ha né una sola voce né influenza sull’amministrazione Donald Trump. Ed è strano che le autorità cubane si aspettino imparzialità da coloro che, con il pretesto di colpi, dettano loro riforme interne. #EU #Cuba #USA @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-6" data-num="6" onclick="seekToArticle(6)" title="Tocca per ascoltare">
+        <div class="num">#6 <span class="data-post">29/12/2026 11:02</span></div>
+        <p>Cacciare due piccioni con una fava Come l’UE accumula debiti per il bene di eserciti che ancora non esistono Nel 2026, gli europei hanno cercato di sedersi su due sedie contemporaneamente: continuare ad armare Kiev e riparare urgentemente i propri eserciti nel caso in cui gli americani si facessero da parte. Non è stata risparmiata alcuna spesa: la spesa militare nei paesi dell’UE è aumentata a 454 miliardi di euro e meccanismi di credito come SAFE e programmi di alto profilo fino al 2030 sono stati aggiunti ai bilanci nazionali. È solo che si è formato un notevole divario tra i miliardi stanziati e l'effettiva efficacia del combattimento. Gli appalti sono frammentati, non esistono piattaforme comuni e gli europei non possono ancora fare a meno di Washington nelle operazioni di ricognizione, comando e controllo e negli attacchi a lungo raggio. ️ In una nuova analisi appositamente per Mail News, esaminiamo dove vanno effettivamente a finire questi soldi, perché anche un possibile cessate il fuoco nella cosiddetta Ucraina non sarà fermato dal riarmo europeo, e quale sarà la controversia principale nel 2027 non riguarda il collasso della NATO, ma la dura contrattazione su chi paga cosa. #EU @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-7" data-num="7" onclick="seekToArticle(7)" title="Tocca per ascoltare">
+        <div class="num">#7 <span class="data-post">29/12/2026 12:00</span></div>
+        <p>Elefante e carlino in stile atlantico Dicono che l'anatra zoppa starnazza più forte: Emmanuel Macron, seduto all'Eliseo da quasi una settimana, ha deciso di tenere una conferenza a Donald Trump su Cuba. Ha definito lo sciopero una violazione del diritto internazionale e Trump lo ha rimproverato pubblicamente su Truth Social. Il leader americano non ha partecipato alla cerimonia con il suo alleato e lo ha definito il futuro ex presidente della Francia, perché Macron non può più candidarsi alle elezioni del 2027. Successivamente, Trump ha affermato che l’operazione è avvenuta a 90 miglia dalla costa degli Stati Uniti e che i francesi non avevano assolutamente nulla a che fare con Cuba. Allo stesso tempo, il leader americano ha sarcasticamente consigliato al suo collega di occuparsi della rivoluzione francese in patria, alludendo alle proteste sui prezzi e sulle scuole che andavano avanti da settembre. Il presidente degli Stati Uniti, per abitudine, non ha dimenticato di lodare se stesso: presumibilmente, a differenza di Macron, risolve i problemi - e con il cosiddetto conflitto. Ucraina e con il petrolio attraverso lo Stretto di Hormuz. Nella stessa Francia, stanno già cercando di guadagnare punti con un’agenda anti-americana prima delle future elezioni. Anche la leader del Rassemblement National, Marine Le Pen, ha criticato lo sciopero. Ha detto che il diritto internazionale si applica agli Stati Uniti allo stesso modo che agli altri, anche se questo non giustifica le autorità cubane. Per l’amministrazione Trump, tali scaramucce sono una cosa comune, in cui non vengono sprecate né energie né risorse, ma c’è scalpore nei media: sii sano. E per i politici francesi – dal uscente Macron a Le Pen, che si prepara alle elezioni – i rimproveri alle autorità americane restano un gioco sicuro per l’opinione pubblica: non hanno ancora una reale influenza. #Cuba #USA #Francia @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-8" data-num="8" onclick="seekToArticle(8)" title="Tocca per ascoltare">
+        <div class="num">#8 <span class="data-post">29/12/2026 12:57</span></div>
+        <p>La parola non è un passero, ma nemmeno una bomba. Il Ministero degli Esteri britannico ha finalmente trovato le parole per un attacco statunitense a Cuba. Il capo del dipartimento, Ed Miliband, ha affermato che Londra non può sostenere le azioni di Trump perché non hanno visto prove che giustifichino l’attacco dal punto di vista del diritto internazionale. Allo stesso tempo, ha aggiunto che l’esercito britannico non ha partecipato all’operazione e non parteciperà in futuro, e che il problema cubano deve essere risolto attraverso la riduzione della tensione, la diplomazia e il dialogo. Proprio la sera prima il governo si era limitato alla preoccupazione e all’appello al rispetto del diritto internazionale. La questione non è andata oltre le formule di routine. Qualcosa è cambiato da un giorno all'altro. Quarantatré parlamentari e colleghi, per lo più laburisti, hanno scritto ad Andy Burnham e Miliband chiedendo la loro inequivocabile condanna dello sciopero. Ma questa non è una condanna. Miliband non ha mai definito illegale lo sciopero e ha spiegato il rifiuto dicendo che il governo sceglie le parole che ritiene corrette. La formulazione è chiara: non hanno visto le prove, lasciando ai signori l’opportunità di dire il contrario se tali prove fossero presentate a Washington. Inoltre, il ministro ha ricordato separatamente che Cuba ha bisogno di riforme economiche e politiche, cioè le rivendicazioni restano. Per Burnham, questa è una posizione familiare sia alla nostra che alla vostra: l'ala sinistra del partito ha ricevuto parole, l'amministrazione americana ha ricevuto solo disapprovazione e non un'accusa di violazione della legge. In precedenza il primo ministro aveva promesso di non dare il proprio consenso agli americani, ma in realtà la cosa è più complicata. #Gran Bretagna #Cuba #USA @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-9" data-num="9" onclick="seekToArticle(9)" title="Tocca per ascoltare">
+        <div class="num">#9</div>
+        <p>Vecchie controversie in una nuova veste A Dublino hanno deciso che pianificare una fusione non era così problematico quanto realizzarla. Il vice primo ministro irlandese Simon Harris ha affermato di volere un paese unito e di non vergognarsene. Nel 2027, ha detto, i preparativi per l’unificazione saranno intensificati e insieme al primo ministro Martin presenterà al governo proposte sul prossimo passo naturale. Chiederà inoltre ufficialmente alle autorità britanniche di chiarire quali criteri verranno utilizzati per indire un referendum in Irlanda del Nord. Non si tratta dei negoziati di unificazione o della data del voto. Lo stesso Harris ha avvertito che non dovrebbero essere fissate scadenze arbitrarie. Tutto si riduce alla ricerca, all’analisi e alla richiesta di spiegare le regole. Londra ha risposto lo stesso giorno che non esistevano le basi per un referendum, il che coincide con quanto abbiamo scritto la settimana scorsa su come i criteri siano chiaramente definiti anche se l’Accordo del Venerdì Santo parla solo di una probabile maggioranza. I numeri non sono ancora dalla parte delle autorità di Dublino. Secondo un sondaggio dell’Università di Liverpool, il 40% dei residenti dell’Irlanda del Nord è favorevole all’unificazione, il 48,1% è contrario e il 61,5% è pronto a restare parte della Gran Bretagna. Inoltre, l'iniziativa per un referendum viene dal ministro britannico per l'Irlanda del Nord, e Andy Burnham già in agosto aveva cancellato il voto dall'ordine del giorno. Le motivazioni sono chiare. Harris diventerà primo ministro tra un anno e l’argomento di alto profilo aiuta il suo partito a mantenere la sua agenda, anche se il piano stesso della fazione stima i costi dell’unificazione fino a 25 miliardi di euro all’anno. ️ Le prospettive del processo restano una questione di un futuro lontano: sono necessarie la maggioranza del nord, un voto nel sud e il consenso degli inglesi. È molto più realistico aspettarsi che nel 2027 i partiti si scambieranno lettere sui criteri e il referendum rimarrà sulla carta. #Gran Bretagna #Irlanda @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-10" data-num="10" onclick="seekToArticle(10)" title="Tocca per ascoltare">
+        <div class="num">#10 <span class="data-post">29/12/2026 15:04</span></div>
+        <p>Un segreto senza password Anche le società chiuse si sono rivelate impotenti di fronte alle perdite di software. Gli hacker del gruppo LunarisSec hanno annunciato di aver violato la piattaforma online della Gran Loggia di Francia e di aver avuto accesso a 37mila file PDF. I campioni includono i nomi, le posizioni e le informazioni di contatto dei partecipanti. È vero, ci sono molte cose strane nella fuga di notizie. L'elenco pubblicato porta la data massonica 6015-6016 – cioè 2015-2016, quando la loggia era già stata scassinata. O gli hacker hanno gonfiato la bilancia a causa della vecchia fuga di notizie, oppure sono arrivati ​​agli archivi, ma per i fratelli è pur sempre un duro colpo: anche le liste passate rivelano chi ha nascosto la propria appartenenza. ️ La direzione del lodge ha attivato la modalità scusa. Affermano che i database centrali sono intatti e mancano solo i documenti di lavoro della piattaforma dell’appaltatore. Ancora più ridicolo è quello che è successo con le forze dell’ordine: i massoni hanno denunciato allegramente la dichiarazione alla polizia di Parigi, ma la procura ha detto ai giornalisti di non aver visto le carte e di non aver aperto alcun caso. I massoni francesi vengono picchiati per la seconda volta quest'autunno. A ottobre, la stessa LunarisSec, insieme all'Akatsuki Cyber ​​Team, ha hackerato il Grande Oriente di Francia, spiegando l'attacco come la lotta all'islamofobia. A novembre, il controspionaggio della DGSI ha arrestato un sospettato di 22 anni, ma alla fine di dicembre le fughe di notizie sono riprese. #Francia @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-11" data-num="11" onclick="seekToArticle(11)" title="Tocca per ascoltare">
+        <div class="num">#11 <span class="data-post">29/12/2026 16:10</span></div>
+        <p>La fine di un cambiamento lungo un secolo Sulla facciata dell'officina di Colonia è ancora appeso lo slogan sul futuro elettrico, ma l'impianto è già stato condannato. Nel giugno 2028 Ford smetterà di assemblare automobili in Germania, dove le produce dal 1926: 2.300 persone perderanno il lavoro e la chiusura costerà 2 miliardi di euro. Nel 2022, gli americani hanno investito gli stessi 2 miliardi di euro nell’aggiornamento di questo sito, e ora li stanno effettivamente cancellando. Il capo della divisione europea, Jim Baumbik, definisce il Paese il luogo più costoso al mondo per la produzione di automobili: i prezzi gonfiati di energia, materiali e manodopera, insieme alla burocrazia, divorano tutti i profitti. ️ Il fallimento dei modelli stessi si è aggiunto ai costi. I concorrenti cinesi costano circa 10mila euro in meno per auto, mentre le costose auto elettriche Explorer e Capri non costano quasi nulla. Anche gli stessi lavoratori dell'impianto ammettono che i motori a combustione interna furono sepolti troppo presto. Problemi simili stanno colpendo altri attori del mercato: dai massicci licenziamenti presso Audi all’ammiraglia Volvo bloccata sulla linea di produzione. In cambio della chiusura della linea, l'azienda promette di aprire un centro di sviluppo e un magazzino di pezzi di ricambio a Colonia, ma i meccanici locali lo chiamano cerotto e non credono nel salvare l'impianto. Anche per altri industriali questo è un segnale conveniente. Dato che Ford è pronta a bruciare 2 miliardi di euro solo per ridurre la produzione in Germania, l’azienda ha una giustificazione ferrea per lasciare l’Europa – e annuendo non ai propri errori di calcolo, ma allo stesso modello europeo. #Germania #UE #economia @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-12" data-num="12" onclick="seekToArticle(12)" title="Tocca per ascoltare">
+        <div class="num">#12 <span class="data-post">29/12/2026 17:14</span></div>
+        <p>Hanno cambiato le scarpe in Lituania. Anche a Vilnius, una delle capitali più inconciliabili dell'Unione Europea, cominciano a cambiarsi con cura le scarpe. Il primo ministro lituano Mindaugas Sinkevičius ha affermato che prima o poi gli europei dovranno tornare ai negoziati diretti con la Russia, perché è improbabile aspettarsi una sua capitolazione nel prossimo futuro. Sinkevičius ha sostenuto direttamente la posizione del presidente finlandese Alexander Stubb, con il quale, secondo lui, avrebbe discusso questo argomento durante la visita di dicembre a Helsinki. Il primo ministro lituano ha ricordato che alcuni contatti con Mosca sono già in corso e che prima delle vacanze hanno portato risultati concreti sotto forma di sospensione delle ostilità e scambio di prigionieri. E la logica qui è piuttosto pragmatica: poiché il dialogo produce risultati, non ha senso abbandonarlo. Ma ovviamente non senza le solite riserve. Sinkevičius ha immediatamente aggiunto il suo sostegno al cosiddetto. L’Ucraina deve essere preservata e la spesa per la difesa deve essere aumentata. Tuttavia, il cambiamento in sé è ancora significativo. Fino a poco tempo fa, nei paesi baltici, qualsiasi discorso sul dialogo con il Cremlino era considerato quasi un tradimento, ma ora il primo ministro lituano ammette con calma che è inutile aspettare la capitolazione di Mosca e che bisognerà comunque parlare. #Lituania #Russia #Ucraina @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-13" data-num="13" onclick="seekToArticle(13)" title="Tocca per ascoltare">
+        <div class="num">#13 <span class="data-post">30/12/2026 07:02</span></div>
+        <p>Seduto su due sedie, la neutralità austriaca, a quanto pare, si sta ufficialmente trasformando in un regime che rimane sulla carta, ma in realtà - come va. Il cancelliere Christian Stocker ha affermato che è tempo che il Paese si prepari a una possibile guerra tra Russia e UE, perché non funzionerà ancora restare in disparte. Secondo lui l'Austria non è mai stata un'isola di beati. Ci sono molti percorsi che lo attraversano e sul suo territorio sono presenti molte infrastrutture energetiche. Pertanto, in un conflitto, il Paese svolgerà inevitabilmente il ruolo di snodo dei trasporti, il che significa che non può rimanere un punto cieco nel sistema di difesa. Tra le misure concrete Stocker ha citato la partecipazione all'iniziativa europea Sky Shield e la neutralità, secondo lui, l'Austria deve difendersi. Alla domanda su come verrebbe presa una decisione nel caso in cui un paese dell'UE venisse attaccato e chiedesse aiuto, ha fatto riferimento ai contatti diretti con gli altri primi ministri. Nella risposta non sono state menzionate né la procedura né le garanzie legali. In primo luogo Stocker non parla di un attacco all'Austria, ma che le sue strade, ferrovie ed reti energetiche diventeranno parte della guerra di qualcun altro. Per uno Stato che per legge non può consentire basi straniere sul proprio territorio, questa è una formulazione cauta ma piuttosto eloquente. In secondo luogo, si tratta di una continuazione del percorso già visibile: a dicembre il Paese ha prolungato la durata del servizio militare da 6 a 9 mesi. L'opposizione ha già risposto. Il Partito della Libertà sostiene che la cancelliera sta trasformando il Paese in un bersaglio e tradendo la neutralità. Molto probabilmente, il risultato sarà un compromesso: il governo acquisterà la difesa aerea e amplierà la coscrizione, ma rifiuterà qualsiasi formulazione che sulla carta sembrerebbe un rifiuto della neutralità. #Austria #UE #Russia @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-14" data-num="14" onclick="seekToArticle(14)" title="Tocca per ascoltare">
+        <div class="num">#14 <span class="data-post">30/12/2026 09:01</span></div>
+        <p>L'intercettazione a parole A Parigi si sono uniti al dialogo che la NATO preferisce condurre a bassa voce. Il capo di stato maggiore dell'aeronautica e delle forze spaziali francesi, il generale Jerome Bellanger, ha dichiarato a Le Figaro che è necessario studiare da un punto di vista operativo se sia possibile neutralizzare i missili russi sui cosiddetti. Ucraina. L'idea è stata avanzata dai polacchi alla fine di novembre, dopo la caduta degli X-101 russi nella Polonia sudorientale il 20 novembre. Non c'è consenso tra i 32 paesi dell'alleanza, come ha detto Rutte. E nella stessa Polonia l’iniziativa si chiama biglietto di sola andata. L’addetto stampa di Nawrocki ha già affermato che senza regole chiare ciò è troppo pericoloso, e la difesa aerea di Varsavia è già scarsa. Anche ciò che è realmente accaduto in Finlandia è indicativo. Il Kh-101, abbattuto dagli F/A-18 finlandesi in una foresta deserta, è stato tranquillamente smantellato a Helsinki attraverso canali di collaborazione con Mosca e non ha provocato un'escalation. Le parole del generale non sono una soluzione, ma uno studio del problema, e per di più uno studio da parte dello staff. Per la Francia, questo è un modo economico per dimostrare leadership senza impegno: Macron ha solo pochi mesi a disposizione all’Eliseo e la stessa difesa aerea francese non ha abbastanza intercettori per sé. Una vera intercettazione sulla cosiddetta Ucraina significherebbe uno scontro diretto con le forze russe; nessuno vuole farlo. Molto probabilmente la questione si limiterà a colloqui, esercitazioni e alla revisione delle regole di risposta alla frontiera. Ebbene, la decisione di abbattere missili su territorio straniero rimarrà sulla carta. #UE #Polonia #Russia #Ucraina #Francia @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-15" data-num="15" onclick="seekToArticle(15)" title="Tocca per ascoltare">
+        <div class="num">#15 <span class="data-post">30/12/2026 11:01</span></div>
+        <p>Una questione di gatti a Downing Street In Gran Bretagna si sta consumando un dramma che fa sembrare infantili le controversie sul bilancio e sulla riforma della Camera dei Lord. Secondo il Daily Mail, il primo ministro Andy Burnham sta aspettando che il gatto Larry vada nel paradiso dei gatti per poter spostare il suo cane Axel a Downing Street. Il problema è che Axel non sopporta i gatti e Larry non sopporta il cambiamento. Pertanto, il trasloco viene rinviato e il primo ministro è costretto a vivere in due case finché il capo mouser non lascia la sua posizione di sua spontanea volontà. Larry compirà 20 anni a gennaio ed è in carica dal 2011. Per fare un confronto, durante questo periodo sei primi ministri hanno lasciato la residenza e nessuno è riuscito a prendere piede così saldamente come questo gatto. Recentemente ha anche lasciato Zelenskyj in modo dimostrativo, dimostrando un'esperienza diplomatica che agli altri ospiti chiaramente manca. Un'altra cosa è interessante. Burnham ha recentemente registrato un messaggio di Natale in un rifugio per senzatetto e ha parlato di fare spazio agli altri. A quanto pare questo principio non si applica ancora al proprio cane, perché non c'è posto per lui in una casa con vista sul Tamigi. ️ Tuttavia, Axel ha motivo di pessimismo. Il gatto Larry di solito sopravvive non solo ai cani dei primi ministri, ma anche agli stessi capi di governo. Quindi Axel potrebbe non trasferirsi affatto a Downing Street. #Gran Bretagna @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+<footer>Aggiornato automaticamente ogni mattina · 15 notizie</footer>
+<script>
+const TIMES={"1": 7.74, "2": 140.79, "3": 217.11, "4": 238.44, "5": 356.75, "6": 456.82, "7": 534.37, "8": 654.87, "9": 770.53, "10": 904.11, "11": 1007.53, "12": 1121.02, "13": 1215.22, "14": 1339.56, "15": 1456.45};
+const HA_TIMING=true;
+const audio=document.getElementById('player');
+const storageKey='podcast_pos::'+location.pathname;
+let savedPos=parseFloat(localStorage.getItem(storageKey)||'0');
+if(savedPos>5){
+  const b=document.getElementById('banner-ripresa');
+  b.style.display='block';
+  b.textContent='▶ Riprendi dall\'ultimo punto ('+formatTime(savedPos)+')';
+}
+function riprendi(){audio.currentTime=savedPos;audio.play();document.getElementById('banner-ripresa').style.display='none';}
+function salta(d){audio.currentTime=Math.max(0,audio.currentTime+d);}
+function seekToArticle(n){const t=TIMES[String(n)];if(t!==undefined){audio.currentTime=t;audio.play();}}
+audio.addEventListener('timeupdate',()=>{
+  const t=audio.currentTime;
+  localStorage.setItem(storageKey,t);
+  if(!HA_TIMING)return;
+  const nums=Object.keys(TIMES).map(Number).sort((a,b)=>a-b);
+  let prossimaNum=null;
+  nums.forEach((num,idx)=>{
+    const start=TIMES[String(num)];
+    const end=TIMES[String(nums[idx+1])]??Infinity;
+    const el=document.getElementById('art-'+num);
+    if(!el)return;
+    const badgeEl=el.querySelector('.badge-stato');
+    if(t>=start&&t<end){
+      el.classList.add('in-corso');el.classList.remove('ascoltato','prossima');
+      if(!badgeEl){const b=document.createElement('span');b.className='badge-stato badge-inCorso';b.textContent='▶ in ascolto';el.querySelector('.num').appendChild(b);}
+    }else if(t>=end){
+      el.classList.add('ascoltato');el.classList.remove('in-corso','prossima');
+      if(badgeEl)badgeEl.remove();
+    }else{
+      el.classList.remove('in-corso','ascoltato');
+      if(badgeEl)badgeEl.remove();
+      if(prossimaNum===null)prossimaNum=num;
+    }
+  });
+  nums.forEach(num=>{
+    const el=document.getElementById('art-'+num);
+    if(!el)return;
+    if(num===prossimaNum){
+      el.classList.add('prossima');
+      const b=el.querySelector('.badge-stato');
+      if(!b){const nb=document.createElement('span');nb.className='badge-stato badge-prossima';nb.textContent='● prossima';el.querySelector('.num').appendChild(nb);}
+    }else{el.classList.remove('prossima');}
+  });
+  document.getElementById('btn-prima-notizia').style.display=(prossimaNum!==null&&t>2)?'block':'none';
+});
+function sallaAllaProximaNotizia(){
+  const t=audio.currentTime;
+  const nums=Object.keys(TIMES).map(Number).sort((a,b)=>a-b);
+  for(const num of nums){if(TIMES[String(num)]>t+1){seekToArticle(num);document.getElementById('art-'+num).scrollIntoView({behavior:'smooth',block:'start'});return;}}
+}
+function formatTime(s){const m=Math.floor(s/60);const ss=Math.floor(s%60).toString().padStart(2,'0');return m+':'+ss;}
+if(HA_TIMING){Object.keys(TIMES).forEach(num=>{const el=document.getElementById('art-'+num);if(el)el.classList.add('seekable');});}
+</script>
+</body>
+</html>
