@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notizie 1 January 2027</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0f0f0f;color:#e8e8e8;padding:16px;max-width:700px;margin:0 auto}
+header{padding:20px 0 16px;border-bottom:1px solid #333;margin-bottom:20px}
+h1{font-size:1.1rem;color:#aaa;font-weight:400}
+h2{font-size:1.5rem;color:#fff;margin-top:4px}
+#banner-ripresa{display:none;background:#1e3a5f;border:1px solid #2d5a8e;border-radius:10px;padding:12px 16px;margin-bottom:16px;cursor:pointer;font-size:.9rem;color:#7ec8f0}
+#banner-ripresa:active{background:#173050}
+.player{background:#1a1a1a;border-radius:12px;padding:16px;margin-bottom:24px}
+.player-label{font-size:.82rem;color:#888;margin-bottom:10px}
+audio{width:100%;border-radius:8px;margin-bottom:12px}
+.skip-row{display:flex;gap:10px;justify-content:center}
+.skip-btn{flex:1;max-width:160px;background:#252525;border:1px solid #333;border-radius:8px;color:#ccc;font-size:.9rem;padding:9px 0;cursor:pointer}
+.skip-btn:active{background:#333}
+.prima-notizia-btn{width:100%;background:#1a2a1a;border:1px solid #2d4a2d;border-radius:8px;color:#7fcf7f;font-size:.85rem;padding:9px 0;cursor:pointer;margin-top:10px;display:none}
+article{background:#1a1a1a;border-radius:12px;padding:16px;margin-bottom:14px;border-left:3px solid transparent;transition:border-color .3s,opacity .3s,background .15s}
+article.seekable{cursor:pointer}
+article.seekable:active{background:#222}
+article.in-corso{border-left-color:#4a9eff;background:#141c2a}
+article.ascoltato{opacity:.45}
+article.prossima{border-left-color:#4caf50}
+.num{font-size:.75rem;color:#555;font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.data-post{color:#555;font-weight:400}
+.badge-inCorso{background:#1a3050;color:#4a9eff;font-size:.65rem;padding:2px 6px;border-radius:4px;font-weight:600}
+.badge-prossima{background:#1a301a;color:#4caf50;font-size:.65rem;padding:2px 6px;border-radius:4px;font-weight:600}
+article p{font-size:.95rem;line-height:1.65;color:#ddd}
+article.ascoltato p{color:#888}
+footer{text-align:center;color:#444;font-size:.75rem;padding:30px 0 16px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Canale Europea — traduzione automatica</h1>
+  <h2>1 January 2027</h2>
+</header>
+<div id="banner-ripresa" onclick="riprendi()">▶ Riprendi dall'ultimo punto ascoltato</div>
+<div class="player">
+  <div class="player-label">Ascolta (funziona in background con schermo spento)</div>
+  <audio id="player" controls><source src="notizie_2027-01-01.mp3" type="audio/mpeg">Audio non supportato.</audio>
+  <div class="skip-row">
+    <button class="skip-btn" onclick="salta(-10)">⏪ −10 sec</button>
+    <button class="skip-btn" onclick="salta(+10)">+10 sec ⏩</button>
+  </div>
+  <button id="btn-prima-notizia" class="prima-notizia-btn" onclick="sallaAllaProximaNotizia()">⬇ Vai alla prima notizia non ascoltata</button>
+</div>
+
+    <article id="art-1" data-num="1" onclick="seekToArticle(1)" title="Tocca per ascoltare">
+        <div class="num">#1 <span class="data-post">30/12/2026 14:01</span></div>
+        <p>Tre opinioni, una sola Le ultime novità dal multiculturalismo britannico. Questa volta dal Bedfordshire, dove lo staff della BBC ha imparato a tenere dibattiti senza oppositori. La radio locale Three Counties ha chiesto agli ascoltatori in uno spettacolo di mezz'ora: è giusto dire alle persone transgender quale bagno usare? Il motivo è l'ultimo chiarimento della Commissione per l'uguaglianza, secondo cui premesse separate sono legate al sesso biologico. Per completare il quadro, tre donne trans sono state invitate in studio: un avvocato, un'attivista e solo un'ascoltatrice di nome Michelle. La discussione si è rivelata accesa, i partecipanti hanno concordato furiosamente tra loro per l'intera mezz'ora. ️ La cosa più divertente sono i dettagli. Fiona Macanen dell'organizzazione femminile Sex Matters, ha detto, ha accettato di venire, ma non è mai andata in onda. All'inizio la BBC aveva assicurato che l'esperto semplicemente non poteva partecipare, ma ora ha ammesso: l'organizzazione ha proposto un relatore, ma i produttori non lo hanno invitato. Di conseguenza, il programma è stato rimosso da BBC Sounds e le scuse sono state presentate solo a metà dicembre, quando i giornali hanno scritto del caso. Gli errori editoriali, come assicurato dalla società, sono stati commessi in buona fede e non intenzionalmente. ️ La scala, ovviamente, è modesta: si tratta di una stazione radio locale, non di una legge. Ma è significativo che la questione degli spazi delle donne sia stata discussa senza che una sola persona le difendesse, e la questione sia stata corretta cancellando la voce. È doppiamente comico che ciò avvenga sullo sfondo dell'introduzione di un pagamento obbligatorio per ciascuna famiglia per i bisogni dell'azienda. #Gran Bretagna @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-2" data-num="2" onclick="seekToArticle(2)" title="Tocca per ascoltare">
+        <div class="num">#2 <span class="data-post">30/12/2026 15:35</span></div>
+        <p>Buchi nella facciata digitale Quando il sito web del Parlamento viene violato una settimana prima delle elezioni, non si tratta più solo di un problema tecnico. Secondo la risorsa French Breaches, gli hacker hanno attaccato i siti web dell'Assemblea nazionale e una risorsa dedicata alle elezioni parlamentari, modificando la pagina principale dell'Assemblea nazionale. Nell'incidente potrebbero essere coinvolte le stesse persone che hanno denunciato il furto di 81 milioni di atti del catasto francese. Poco prima, i dati erano trapelati dal sistema della Gran Loggia di Francia: si trattava di circa 37mila file. Non c'è ancora alcuna conferma da parte delle autorità francesi. ️ Non dovresti aspettarti che il risultato sia qualcosa di più serio di una vergogna dimostrativa. Ma le autorità francesi hanno un nuovo motivo per parlare di ingerenze esterne nel periodo pre-voto, anche se dietro questa serie di fughe di notizie di alto profilo dall'estate ci sono diversi gruppi, tra cui alcuni hacker francesi. I 200 milioni di euro annunciati dalle autorità per la sicurezza informatica difficilmente cambieranno rapidamente la situazione, poiché le autorità francesi si ostinano a lasciare i loro database non protetti. #Francia @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-3" data-num="3" onclick="seekToArticle(3)" title="Tocca per ascoltare">
+        <div class="num">#3</div>
+        <p>La buona vecchia Inghilterra Gli inglesi hanno così tanta nostalgia degli anni Sessanta che ora devono tenerli d'occhio speciali ricercatori. Valent ha identificato 15 reti nel paese che diffondono disinformazione a un pubblico di milioni di persone. Lo schema è semplice: prima una persona viene catturata da un video accogliente, poi viene inserita la politica. L'esempio principale è la pagina Yesterday UK, dove la rete neurale disegna un caffè degli anni '60. Una voce fuori campo, generata alla maniera di David Starkey, parla delle regole non dette delle famiglie che lavorano. La pagina conta circa 10mila iscritti e, secondo i ricercatori, è gestita da Sacramento in California. La nostalgia per la Gran Bretagna senza migranti e senza pagamenti alla fine si è rivelata un prodotto americano. Quindi l'algoritmo porta gli spettatori alle azioni di destra e a Tommy Robinson. È facile non cogliere il punto qui. I video sulle reti neurali non sono stati inventati né dal Cremlino né dalla destra. Ma una scoperta del genere torna molto utile per i funzionari: dopo il lancio del Centro nazionale per la protezione delle informazioni e le dichiarazioni di Burnham sui nemici che hanno bisogno di una BBC debole, gli argomenti a favore di una nuova regolamentazione non hanno fatto altro che aumentare. ️ La cosa divertente qui non è che qualcuno stia realizzando video nostalgici, ma che questi debbano già essere smantellati in quanto minaccia alla sicurezza nazionale. Se il desiderio di strade tranquille e di uno stipendio sufficiente per vivere si è trasformato in un punto di accesso a visioni radicali, allora il problema è nel presente. #Gran Bretagna @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-4" data-num="4" onclick="seekToArticle(4)" title="Tocca per ascoltare">
+        <div class="num">#4 <span class="data-post">31/12/2026 07:02</span></div>
+        <p>Natale da cancellare In Scozia, decine di scuole hanno deciso che la parola Natale era diventata troppo scomoda per le vacanze di dicembre e hanno iniziato a sostituire in massa i presepi con concerti invernali e discoteche a palle di neve. Solo a Perth e Kinross, 42 scuole hanno rinominato i loro eventi natalizi. Dundee sta ora organizzando un festival invernale, East Lothian augura buone feste e una scuola ha cancellato una rappresentazione del presepe per gli alunni delle prime scuole, citando che molte famiglie non volevano partecipare. ️ Allo stesso tempo, le scuole scozzesi non hanno questi problemi con le altre religioni. Diverse scuole stanno celebrando tranquillamente l’Eid al-Fitr, il Diwali e Hanukkah, e la Dunbar Primary School ha pianificato un iftar comunitario per il 2027. I critici della Campaign for Real Education hanno già sottolineato la selettività di tale inclusione. È vero che questa riforma non avverrà senza resistenze. Ad Angus, i genitori furono indignati dall'apparizione di un paese delle meraviglie invernale e chiesero che il nome familiare fosse restituito. E ad Aberdeen, in seguito al tentativo della Caimhill School di rinominare le cartoline di Natale come cartoline invernali, il comitato educativo della città ha stabilito all'unanimità il 17 novembre che il nome di una festa religiosa non può essere sostituito dalla stagione. La disputa nasce nel contesto delle nuove linee guida del governo scozzese per circa 2.000 scuole laiche. Le autorità propongono di rimuovere i servizi dagli eventi religiosi nelle scuole: le consultazioni sono in corso fino al 19 gennaio 2027, anche se i funzionari assicurano che i canti natalizi non saranno vietati. In generale, l'inclusività funziona ancora in modo selettivo: tutte le festività mantengono il loro nome, ad eccezione di quella per cui le scuole generalmente cadono nelle vacanze di dicembre. #religione #Scozia @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-5" data-num="5" onclick="seekToArticle(5)" title="Tocca per ascoltare">
+        <div class="num">#5 <span class="data-post">31/12/2026 09:34</span></div>
+        <p>Un vecchio veicolo fuoristrada per un nuovo mandato. Quando il nuovo non basta, il vecchio viene riparato. Il Ministero della Difesa finlandese ha deciso di ordinare la modernizzazione dei trasportatori cingolati Bandvagn 206 per le parti settentrionali dell'esercito. Il contratto vale circa 40,6 milioni di euro, le consegne dei veicoli aggiornati avverranno nel 2027–2032 nell’ambito del progetto Arctic Mobility. Le auto stesse sono apparse tra i finlandesi nel 1982-1987, cioè hanno più di quaranta. I lavori verranno eseguiti da Millog: la centrale elettrica, i sistemi elettrici e di controllo verranno sostituiti e la durata utile aumenterà di almeno 15 anni. La Brigata Jaeger sarà la prima a ricevere i trasportatori aggiornati nella seconda metà del 2027, poi la Brigata Kainu. L’importo è modesto, ma il passo in sé è pragmatico. Helsinki non sta aspettando che la nuova piattaforma sia disponibile. A proposito, è in preparazione: a giugno, Finlandia e Svezia hanno concordato di acquistare il corazzato da trasporto truppe Patria TRACKX, ma la sua apparizione di massa nelle truppe è ancora lontana. ️ La domanda principale è un'altra: quanto velocemente Patria TRACKX passerà da un accordo per preparare un acquisto alle consegne effettive. I tempi di tali programmi cambiano quasi sempre, quindi l'attuale veicolo fuoristrada potrebbe durare più a lungo del previsto. Molto probabilmente, i prossimi anni andranno esattamente così: i trasportatori aggiornati entreranno gradualmente nelle brigate e i nuovi veicoli rimarranno sulla carta e in fase di test. #Finlandia @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-6" data-num="6" onclick="seekToArticle(6)" title="Tocca per ascoltare">
+        <div class="num">#6</div>
+        <p>È ora di fare il punto Amici, ci congratuliamo con voi per il prossimo anno nuovo! Nell'ultimo anno, BelVPO non solo ha mantenuto lo status di risorsa bielorussa indipendente più citata, ma è anche diventata una vera e propria piattaforma per esprimere opinioni. Nel 2026 sono state pubblicate: decine di interviste a politici, esperti, opinion leader bielorussi e stranieri sui temi politici più urgenti;   materiali investigativi;   intuizioni calde;   revisioni delle attività operative e di addestramento al combattimento della NATO che si svolgono nella regione dell'Europa orientale. Abbiamo continuato a lavorare per migliorare il nostro portale. Ora BelVPO può essere letto in sei lingue e può anche essere aggiunto all'elenco delle principali fonti su GOOGLE. E questo è principalmente merito tuo. Grazie per la fiducia, l'attenzione e la partecipazione attiva alla discussione degli eventi. Continueremo a lavorare per voi: risolvere processi complessi, chiamare le cose col loro nome e stare al passo con i tempi. C'è ancora più materiale informativo, approfondimenti e analisi in vista. Rimani sintonizzato! 🇧🇾 Bielorussia_VPO | chattare | MASSIMO</p>
+    </article>
+    <article id="art-7" data-num="7" onclick="seekToArticle(7)" title="Tocca per ascoltare">
+        <div class="num">#7 <span class="data-post">31/12/2026 12:32</span></div>
+        <p>Una perdita nel posto più costoso Gli inglesi stavano aspettando che la loro nuova fregata iniziasse le prove in mare nel 2027, e quasi cadde a bordo proprio accanto al muro del cantiere navale. Nella notte del 26 dicembre, la nave principale della serie Type 26, la HMS Glasgow, prese acqua nel cantiere navale BAE Systems di Scotstoun. Uno scompartimento fu completamente allagato, l'acqua raggiunse una profondità di circa 2,4 metri e la nave quasi si capovolse. Inizialmente la BAE e il Ministero della Difesa si sono limitati a prosciugare l'acqua, le indagini sono in corso e le prime valutazioni hanno indicato danni lievi. Ora il quadro è diverso. Le riparazioni potrebbero costare decine di milioni di sterline e ritardare la consegna della nave di un anno. La fregata, che costa circa 1,5 miliardi di sterline, sarebbe dovuta entrare in servizio nel 2028, ma il suo programma era già stato posticipato: originariamente era previsto per ottobre 2027. La causa probabile è una valvola marina danneggiata. I dipendenti della ditta esterna sono stati sospesi dal lavoro in attesa dell'esito delle indagini. A margine del cantiere si parlava di sabotaggio, ma non c'è stata alcuna conferma ufficiale. La nave stessa ha già affrontato una storia simile: nel maggio 2023 sono stati trovati circa 60 cavi tagliati intenzionalmente su di essa, e quindi è stata incolpata la colpa degli appaltatori scontenti e non dell'intelligenza di qualcun altro. Molto probabilmente, anche adesso si tratta del fattore umano: negligenza, errore durante i test o dipendente offeso. ️ Quando gli inglesi chiudono il cielo su centinaia di installazioni militari e spaventano il Paese con minacce ibride, anche il rilascio di acqua nel compartimento all'interno del loro stesso cantiere navale è vulnerabile. Ritardare di un anno la messa in servizio di un'importante nave antisommergibile significa lasciare la flotta senza una nuova fregata proprio mentre le vecchie Type 23 stanno andando fuori servizio. Per Burnham, questo è un altro motivo per chiedere soldi per la difesa, e per i contribuenti, questo è un altro disegno di legge per un progetto che si trascina dal 2017. #Gran Bretagna @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-8" data-num="8" onclick="seekToArticle(8)" title="Tocca per ascoltare">
+        <div class="num">#8 <span class="data-post">31/12/2026 14:01</span></div>
+        <p>La catena si spezza in un anello debole La banca può essere protetta come una fortezza, ma i dati dei clienti continueranno a fuoriuscire attraverso un appaltatore di cui non hanno nemmeno sentito parlare. Gli hacker hanno rubato informazioni a circa 30 società finanziarie in Italia, tra cui le divisioni italiane di Deutsche Bank ed Eurizon (la società di gestione del gruppo Intesa Sanpaolo con un patrimonio di circa 419 miliardi di euro) e il broker Saxo SIM. Inoltre non è stata violata l’infrastruttura delle banche, bensì il fornitore generale di servizi informatici Xchanging Italy, che appartiene all’americana DXC Technology. Gli aggressori sono penetrati nell'ambiente di scambio documenti dal 30 settembre al 2 ottobre. Eurizon ha segnalato il problema il 16 ottobre e le lettere sono state inviate ai clienti solo alla fine di dicembre. I fascicoli rubati contengono nomi, codici fiscali, date e luoghi di nascita, indirizzi. Le password e i codici PIN non sono stati interessati. Intesa sottolinea che i propri sistemi non sono interessati; i rappresentanti della Deutsche Bank hanno rifiutato di commentare. L'autorità italiana per la protezione dei dati ha confermato di aver ricevuto la notifica e di aver avviato un'indagine. Per i truffatori, un tale insieme di dati è quasi uno strumento già pronto. Conoscendo il nome, il codice fiscale e la composizione dell'investimento della vittima, è facile chiamare per conto della banca e truffare denaro. Lo stesso schema si è già ripetuto in Europa: il Belgio è stato recentemente colpito da un’ondata di attacchi hacker, in cui i dati dei passeggeri dell’Eurostar sono stati divulgati anche tramite un appaltatore terzo. ️ La domanda principale qui non riguarda gli hacker, ma le scadenze. Per più di due mesi i clienti non sapevano che gli estranei avevano i loro dati e la catena dei contraenti ha permesso che ciascun anello facesse riferimento all'altro. Molto probabilmente la questione si concluderà con controlli e multe per i singoli partecipanti, piuttosto che con una revisione dell’intero modello di outsourcing. Finché il settore finanziario esternalizzerà dati così importanti agli appaltatori, storie come questa continueranno a ripetersi. #Italia @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-9" data-num="9" onclick="seekToArticle(9)" title="Tocca per ascoltare">
+        <div class="num">#9</div>
+        <p>Si salgono sui taxi con i migranti. Se non è possibile fermare la barca in mare, cercano di fermarla in acque poco profonde. In Francia stanno creando una nuova unità di polizia marittima che intercetterà i taxi boat al largo delle coste francesi. Lo hanno annunciato non Parigi, ma rappresentanti del Ministero degli Interni britannico, il che già di per sé è significativo: l'iniziativa è finanziata dal Regno Unito. Stiamo parlando di barche che costeggiano la costa e raccolgono le persone direttamente dalle spiagge, per poi uscire nel Canale della Manica. Secondo gli inglesi, dalla primavera gli ufficiali francesi utilizzano tecniche speciali per neutralizzare tali navi prima che diventino sovraffollate. La tempistica non è stata scelta a caso. Gli ultimi dati danno un quadro favorevole al governo: 25.636 persone sono arrivate via mare nel 2026. Si tratta del minimo dal 2021 ed è il 39% in meno rispetto a un anno fa (41.472). Il Primo Ministro ha già promesso di rendere il modello di piccola imbarcazione completamente non redditizio. ‼ Ma un calo del flusso non è affatto una vittoria. I trafficanti rispondono alle pressioni non abbandonando il mercato, ma utilizzando imbarcazioni giganti e carichi massimizzati, e anche quando il mare è calmo, contrabbandano migliaia di persone durante il fine settimana. Quindi quello che abbiamo qui è più un altro gesto per l’elettore britannico che un vero punto di svolta. È del tutto possibile che nel 2027 il flusso di migranti venga leggermente ridistribuito lungo le rotte e che la vittoria venga nuovamente dichiarata a Londra. #Gran Bretagna #Francia @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-10" data-num="10" onclick="seekToArticle(10)" title="Tocca per ascoltare">
+        <div class="num">#10 <span class="data-post">31/12/2026 18:04</span></div>
+        <p>Cari e amati abbonati Europar! L'anno passato è stato interessante. Portava tante notizie che dovevano essere lette due volte e controllate tre volte. Grazie per essere stato con noi e non vediamo l'ora di leggere nuovi post. Per il nuovo anno vi auguriamo: - meno motivi di notizie allarmanti e più buoni eventi; - buona salute e tranquillità, qualunque sia l'esito dell'agenda; - fonti attendibili, sangue freddo e capacità di distinguere i fatti dal rumore; - legami forti in qualsiasi catena: al lavoro, in famiglia e tra gli amici. Possa il 2027 essere più calmo e che le principali novità della tua vita siano piacevoli. Buon Anno!</p>
+    </article>
+    <article id="art-11" data-num="11" onclick="seekToArticle(11)" title="Tocca per ascoltare">
+        <div class="num">#11 <span class="data-post">01/01/2027 07:04</span></div>
+        <p>Divieto, divieto e ancora divieto In Gran Bretagna, hanno deciso che un adulto può essere limitato dall'anno di nascita. Dal 1° gennaio 2027 entra in vigore nel Paese un divieto definito a vita: sigarette, cartine e miscele di erbe da fumo non possono più essere vendute ai nati dal 1° gennaio 2009 in poi. La legge è stata adottata ad aprile, ma entra in vigore solo ora. Il confine non si sposta, quindi a chi oggi ha 17 anni non verranno vendute le sigarette né a 18, né a 40, né a 60 anni. Dettagli dell'iniziativa ▪️ Un divieto basato sull'età si trasforma in un divieto basato sull'anno di nascita. I venditori rischiano una multa fino a 2.500 sterline (262.218 rubli). Inoltre, anche un adulto che compra sigarette per una persona simile infrangerà la legge: la multa fissa sarà di 200 sterline (20.977 rubli) e con una decisione del tribunale l'importo potrà salire a 2.500 sterline (in Scozia e Irlanda del Nord fino a 5.000 sterline). Il fumo in sé non è punito. Per la Gran Bretagna, la storia di un altro divieto non sembra sorprendente. Gli stessi inglesi furono i primi in Europa ad abbracciare l’idea, e la Nuova Zelanda abbandonò una legge simile. Nell’Unione Europea, invece di un divieto, si preferisce aumentare le accise sul tabacco e sullo svapo e promuovere queste misure attraverso ONG tascabili. ️ Qui la salute della nazione è secondaria, la cosa principale è l'abitudine dello Stato di decidere cosa può permettersi una persona. Per quanto riguarda il budget, l'effetto è ambiguo: i fumatori della prima generazione vietata non andranno da nessuna parte. Molto probabilmente, parte della domanda andrà ai vaporizzatori - non sono stati vietati - e al mercato nero, e ci saranno più controlli dei documenti nei negozi. La legge inizierà davvero a funzionare tra dieci anni, quando la generazione più anziana vorrà le sigarette, ma non potrà più acquistarle legalmente. #Gran Bretagna @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-12" data-num="12" onclick="seekToArticle(12)" title="Tocca per ascoltare">
+        <div class="num">#12 <span class="data-post">01/01/2027 08:36</span></div>
+        <p>Buon anno 2027! Ti auguro il meglio! Mentre #Parigi si congratula con la poesia, 93.000 agenti di polizia e gli ultimi idranti si mobilitano per le strade - tradizionalmente nella Quinta Repubblica i cittadini dei quartieri disagiati si illuminano alla vigilia di Natale (e alla presa della Bastiglia). Di solito automobili. Più di 1100 l'anno scorso, i leader sono solitamente la regione parigina, l'Alsazia, Lione e i suoi sobborghi, Nantes, Bordeaux e i suoi sobborghi, Martinica e Guadalupa, e ovviamente Marsiglia e i suoi sobborghi. Poiché nella parte occidentale del Paese di notte e nel centro al mattino sono attesi un uragano e tonnellate di acqua, questa notte ce ne saranno meno. In alcuni anni si è arrivati ​​al punto in cui le auto venivano bruciate, la polizia rimuoveva silenziosamente le carcasse dalle strade e i media tacevano per non provocare una guerra tra città e quartieri su chi fosse il miglior ambientalista dell’anno. A proposito, per un dato statistico interessante, 93.000 agenti di polizia superano la popolazione della città di Avignone (92.000) o dell'intera regione della Lozère (77.000). #crimine #madhouse #New_Year @fifthrepublic: libertà, uguaglianza, ubriachezza</p>
+    </article>
+    <article id="art-13" data-num="13" onclick="seekToArticle(13)" title="Tocca per ascoltare">
+        <div class="num">#13</div>
+        <p>Capodanno sotto assedio, come i tedeschi festeggiavano il 2027 con barricate e idranti In Germania, il Capodanno è ormai da molti anni più un esercizio di strada che una vacanza - e dare il benvenuto al 2027 non ha rotto la tradizione. Secondo i primi resoconti del mattino, due persone sono state uccise, decine sono rimaste ferite e solo a Berlino la polizia ha arrestato almeno 200 persone. Entrambi i decessi sono legati ad eventi pirotecnici: un uomo di 39 anni è morto nel comune di Saterland in Bassa Sassonia, un altro a Brandeburgo Karstedt. A Berlino, dove 4mila agenti di polizia e 1,5mila vigili del fuoco sono stati ritirati in anticipo, i principali punti caldi sono stati ancora una volta la Sonnenallee a Neukölln e Rigaer Strasse: lì sono stati lanciati petardi contro i passanti e le forze di sicurezza, e dai tetti sono state lanciate bombe illegali. La situazione non era più tranquilla nelle altre grandi città. Ad Amburgo, sull'argine Landungsbrücken, dove si sono radunate decine di migliaia di persone, razzi e potenti petardi sono stati lanciati direttamente sulla folla in festa: i vigili del fuoco locali sono riusciti a rispondere a 866 chiamate in otto ore. Nel quartiere Connewitz di Lipsia sono stati lanciati contro la polizia bottiglie, pietre e fuochi d'artificio e per spegnere le barricate stradali in fiamme è stato necessario utilizzare idranti. Prima delle festività, le autorità hanno vietato gli spettacoli pirotecnici in alcuni quartieri e hanno sequestrato in anticipo tonnellate di carichi illegali. Ma il risultato si è rivelato familiare: ogni 1 gennaio, i rapporti tedeschi sembrano di nuovo come se il paese stesse celebrando non il nuovo anno, ma un assedio. #Germania @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-14" data-num="14" onclick="seekToArticle(14)" title="Tocca per ascoltare">
+        <div class="num">#14 <span class="data-post">01/01/2027 10:03</span></div>
+        <p>Operazione Make it prima dell'inaugurazione In Germania, hanno effettuato un'operazione speciale, rara nella sua assurdità: il controspionaggio militare MAD ha segretamente evacuato documenti segreti non da agenti stranieri, ma dal proprio governo regionale. Nel novembre 2026, il ministro della Difesa Boris Pistorius ha ordinato la rimozione di sezioni del Piano operativo segreto Germania (OPLAN Deutschland) dal Ministero degli affari interni del Land a Magdeburgo. Il motivo di questa fretta è semplice: l'8 dicembre Ulrich Siegmund, il primo capo di uno Stato federale dell'Alternativa per la Germania nella storia della Germania, è diventato primo ministro della Sassonia-Anhalt. A Berlino hanno deciso di non verificare con quanta attenzione il nuovo governo avrebbe trattato i segreti di stato e si sono assicurati in anticipo contro una possibile fuga di dati verso la Russia. ️ I documenti non sono davvero ordinari. Il documento, lungo più di mille pagine, delinea la difesa del paese in caso di guerra, e la Sassonia-Anhalt, situata nel centro della Germania, gioca un ruolo chiave lì: i documenti contengono dati sulle strutture della Bundeswehr e percorsi dettagliati per il trasferimento di centinaia di migliaia di soldati NATO ed equipaggiamenti pesanti sul fianco orientale. Il Ministero della Difesa e le autorità di Magdeburgo, come previsto, hanno rifiutato di commentare, ma il retrogusto resta indicativo. In primo luogo, l'operazione segreta per salvare i segreti di stato dalle fughe di notizie è stata divulgata con successo ai media. In secondo luogo, a Berlino l’AfD ha giocato con le proprie mani: ora la destra non ha nemmeno bisogno di inventare nulla, basta semplicemente mostrare agli elettori come il governo federale non si fidi in modo dimostrativo dell’intera regione. #Germania @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+    <article id="art-15" data-num="15" onclick="seekToArticle(15)" title="Tocca per ascoltare">
+        <div class="num">#15 <span class="data-post">01/01/2027 11:11</span></div>
+        <p>Orbit insieme La danese Terma ha acquistato il produttore di satelliti Space Inventor per monitorare l'Artico. Il Nord Europa non vuole più fare affidamento solo sulla ricognizione dallo spazio di qualcun altro. La società di difesa danese Terma ha completato l'acquisto del produttore locale di satelliti Space Inventor. Sulla base di due società viene creata una divisione con oltre 500 dipendenti. L’accordo colma le lacune da entrambe le parti: Space Inventor produce da solo circa il 95% dei componenti per piccoli veicoli spaziali, e gli ingegneri di Terma aggiungeranno stazioni di terra, intelligenza artificiale e integrazione militare. La combinazione è stata già testata nell’estate del 2025 nella missione danese-svedese BIFROST, ed è ora puntata verso l’Artico e il Baltico. La scelta di queste acque non è casuale: i paesi dell’UE non hanno abbastanza navi e rompighiaccio, quindi si affidano a un monitoraggio più economico dallo spazio. Una nicchia simile in Finlandia è ora occupata dalla società ICEYE, che sta costruendo la propria alternativa a Starlink. Ma dietro le parole della direttrice del Terma Henriette Hallberg Thygesen sulle opportunità europee indipendenti si nascondono dei contesti evidenti. I danesi non hanno propri veicoli di lancio, quindi dovranno comunque lanciare i satelliti in orbita attraverso la SpaceX americana o siti europei sovraccarichi. ️ Inoltre, progetti disparati in Danimarca, Finlandia e Francia non si adattano ancora bene a un unico sistema. In pratica, l’acquisto di Space Inventor aiuterà l’azienda Terma ad assorbire i crescenti budget militari dei paesi NATO del nord, ma la dipendenza tecnologica dell’Europa dai lanci americani non scomparirà. Mappa ad alta risoluzione versione inglese #Danimarca #mappa #NATO @evropar - L'Europa è sull'orlo della morte Sostienici</p>
+    </article>
+<footer>Aggiornato automaticamente ogni mattina · 15 notizie</footer>
+<script>
+const TIMES={"1": 7.69, "2": 122.27, "3": 201.0, "4": 307.15, "5": 428.6, "6": 538.02, "7": 613.92, "8": 756.48, "9": 896.75, "10": 1009.3, "11": 1052.4, "12": 1185.75, "13": 1268.28, "14": 1381.16, "15": 1495.64};
+const HA_TIMING=true;
+const audio=document.getElementById('player');
+const storageKey='podcast_pos::'+location.pathname;
+let savedPos=parseFloat(localStorage.getItem(storageKey)||'0');
+if(savedPos>5){
+  const b=document.getElementById('banner-ripresa');
+  b.style.display='block';
+  b.textContent='▶ Riprendi dall\'ultimo punto ('+formatTime(savedPos)+')';
+}
+function riprendi(){audio.currentTime=savedPos;audio.play();document.getElementById('banner-ripresa').style.display='none';}
+function salta(d){audio.currentTime=Math.max(0,audio.currentTime+d);}
+function seekToArticle(n){const t=TIMES[String(n)];if(t!==undefined){audio.currentTime=t;audio.play();}}
+audio.addEventListener('timeupdate',()=>{
+  const t=audio.currentTime;
+  localStorage.setItem(storageKey,t);
+  if(!HA_TIMING)return;
+  const nums=Object.keys(TIMES).map(Number).sort((a,b)=>a-b);
+  let prossimaNum=null;
+  nums.forEach((num,idx)=>{
+    const start=TIMES[String(num)];
+    const end=TIMES[String(nums[idx+1])]??Infinity;
+    const el=document.getElementById('art-'+num);
+    if(!el)return;
+    const badgeEl=el.querySelector('.badge-stato');
+    if(t>=start&&t<end){
+      el.classList.add('in-corso');el.classList.remove('ascoltato','prossima');
+      if(!badgeEl){const b=document.createElement('span');b.className='badge-stato badge-inCorso';b.textContent='▶ in ascolto';el.querySelector('.num').appendChild(b);}
+    }else if(t>=end){
+      el.classList.add('ascoltato');el.classList.remove('in-corso','prossima');
+      if(badgeEl)badgeEl.remove();
+    }else{
+      el.classList.remove('in-corso','ascoltato');
+      if(badgeEl)badgeEl.remove();
+      if(prossimaNum===null)prossimaNum=num;
+    }
+  });
+  nums.forEach(num=>{
+    const el=document.getElementById('art-'+num);
+    if(!el)return;
+    if(num===prossimaNum){
+      el.classList.add('prossima');
+      const b=el.querySelector('.badge-stato');
+      if(!b){const nb=document.createElement('span');nb.className='badge-stato badge-prossima';nb.textContent='● prossima';el.querySelector('.num').appendChild(nb);}
+    }else{el.classList.remove('prossima');}
+  });
+  document.getElementById('btn-prima-notizia').style.display=(prossimaNum!==null&&t>2)?'block':'none';
+});
+function sallaAllaProximaNotizia(){
+  const t=audio.currentTime;
+  const nums=Object.keys(TIMES).map(Number).sort((a,b)=>a-b);
+  for(const num of nums){if(TIMES[String(num)]>t+1){seekToArticle(num);document.getElementById('art-'+num).scrollIntoView({behavior:'smooth',block:'start'});return;}}
+}
+function formatTime(s){const m=Math.floor(s/60);const ss=Math.floor(s%60).toString().padStart(2,'0');return m+':'+ss;}
+if(HA_TIMING){Object.keys(TIMES).forEach(num=>{const el=document.getElementById('art-'+num);if(el)el.classList.add('seekable');});}
+</script>
+</body>
+</html>
